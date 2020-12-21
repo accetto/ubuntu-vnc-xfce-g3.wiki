@@ -14,6 +14,8 @@ It is the **third generation** (G3) of my headless images. The general descripti
 
 Please note that this Wiki ist still under construction.
 
+New content is coming soon!
+
 ***
 
 [this-docker]: https://hub.docker.com/u/accetto/
