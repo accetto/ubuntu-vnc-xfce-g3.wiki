@@ -18,16 +18,16 @@ It is the **third generation** (G3) of my headless images. The general descripti
 
 ### Table of Contents
 
-- [Project goals](Project-goals.md)
+- [Project goals][this-wiki-project-goals]
 - Concepts
-  - [Concepts of Dockerfiles](Concepts-of-dockerfiles.md)
-  - [Concepts of building](Concepts-of-building.md)
-  - [Concepts of README files](Concepts-of-readme-files.md)
-- [Building stages](Building-stages.md)
-- [How building works](How-building-works.md)
-- [How CI works](How-ci-works.md)
-- [How to build images](How-to-build-images.md)
-- [How to fork this repository](How-to-fork.md)
+  - [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles
+  - [Concepts of building][this-wiki-concepts-of-building]
+  - [Concepts of README files][this-wiki-concepts-of-readme-files]
+- [Building stages][this-wiki-building-stages]
+- [How building works][this-wiki-how-building-works]
+- [How CI works][this-wiki-how-ci-works]
+- [How to build images][this-wiki-how-to-build-images]
+- [How to fork this repository][this-wiki-how-to-fork]
 
 ***
 
@@ -36,6 +36,17 @@ Please note that this Wiki ist still under construction.
 New content is coming soon!
 
 ***
+
+[this-wiki-home]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki
+[this-wiki-project-goals]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Project-goals
+[this-wiki-concepts-of-dockerfiles]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-dockerfiles
+[this-wiki-concepts-of-building]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-building
+[this-wiki-concepts-of-readme-files]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-readme-files
+[this-wiki-building-stages]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Building-stages
+[this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
+[this-wiki-how-ci-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-ci-works
+[this-wiki-how-to-build-images]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-to-build-images
+[this-wiki-how-to-fork]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-to-fork
 
 [this-docker]: https://hub.docker.com/u/accetto/
 [this-github]: https://github.com/accetto/ubuntu-vnc-xfce-g3
