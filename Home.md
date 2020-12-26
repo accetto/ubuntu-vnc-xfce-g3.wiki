@@ -2,7 +2,7 @@
 
 [ **DRAFT** ]
 
-Updated: 2020-12-22
+Updated: 2020-12-26
 
 ## accetto/ubuntu-vnc-xfce-g3
 
@@ -28,6 +28,8 @@ It is the **third generation** (G3) of my headless images. The general descripti
 - [How CI works][this-wiki-how-ci-works]
 - [How to build images][this-wiki-how-to-build-images]
 - [How to fork this repository][this-wiki-how-to-fork]
+- Utilities
+  - [Utility `util-readme.sh`][this-wiki-utility-util-readme]
 
 ***
 
@@ -44,9 +46,10 @@ New content is coming soon!
 [this-wiki-concepts-of-readme-files]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-readme-files
 [this-wiki-building-stages]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Building-stages
 [this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
-[this-wiki-how-ci-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-ci-works
+[this-wiki-how-ci-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-CI-works
 [this-wiki-how-to-build-images]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-to-build-images
 [this-wiki-how-to-fork]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-to-fork
+[this-wiki-utility-util-readme]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Utility-util-readme
 
 [this-docker]: https://hub.docker.com/u/accetto/
 [this-github]: https://github.com/accetto/ubuntu-vnc-xfce-g3
