@@ -18,16 +18,16 @@ It is the **third generation** (G3) of my headless images. The general descripti
 
 ### Table of Contents
 
-- [Project goals][this-wiki-project-goals]
+- [Project goals][this-wiki-project-goals] (placeholder)
 - Concepts
-  - [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles]
-  - [Concepts of building][this-wiki-concepts-of-building]
-  - [Concepts of README files][this-wiki-concepts-of-readme-files]
-- [Building stages][this-wiki-building-stages]
-- [How building works][this-wiki-how-building-works]
-- [How CI works][this-wiki-how-ci-works]
-- [How to build images][this-wiki-how-to-build-images]
-- [How to fork this repository][this-wiki-how-to-fork]
+  - [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles] (placeholder)
+  - [Concepts of building][this-wiki-concepts-of-building] (placeholder)
+  - [Concepts of README files][this-wiki-concepts-of-readme-files] (placeholder)
+- [Building stages][this-wiki-building-stages] (placeholder)
+- [How building works][this-wiki-how-building-works] (placeholder)
+- [How CI works][this-wiki-how-ci-works] (placeholder)
+- [How to build images][this-wiki-how-to-build-images] (placeholder)
+- [How to fork this repository][this-wiki-how-to-fork] (placeholder)
 - Utilities
   - [Utility `util-readme.sh`][this-wiki-utility-util-readme]
 
