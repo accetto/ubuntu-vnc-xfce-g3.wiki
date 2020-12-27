@@ -1,7 +1,5 @@
 # Building stages
 
-[ **DRAFT** ]
-
 Updated: 2020-12-27
 
 - [Building stages](#building-stages)
