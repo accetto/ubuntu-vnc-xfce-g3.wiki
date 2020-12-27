@@ -22,7 +22,7 @@ It is the **third generation** (G3) of my headless images. The general descripti
 - Concepts
   - [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles]
   - [Concepts of building][this-wiki-concepts-of-building]
-  - [Concepts of README files][this-wiki-concepts-of-readme-files] (placeholder)
+  - [Concepts of README files][this-wiki-concepts-of-readme-files]
 - [Building stages][this-wiki-building-stages] (placeholder)
 - [How building works][this-wiki-how-building-works] (placeholder)
 - [How CI works][this-wiki-how-ci-works] (placeholder)

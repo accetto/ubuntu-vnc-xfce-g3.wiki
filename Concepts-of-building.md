@@ -27,7 +27,7 @@ The concepts described here are specific to this project and they help by achiev
 
 This page should also help by understanding how the actual implementation works.
 
-It could help to read about the [concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles] first.
+It can help to read about the [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles] first.
 
 ## Concepts of building process
 
