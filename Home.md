@@ -2,7 +2,7 @@
 
 [ **DRAFT** ]
 
-Updated: 2020-12-26
+Updated: 2020-12-27
 
 ## accetto/ubuntu-vnc-xfce-g3
 
@@ -21,7 +21,7 @@ It is the **third generation** (G3) of my headless images. The general descripti
 - [Project goals][this-wiki-project-goals]
 - Concepts
   - [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles]
-  - [Concepts of building][this-wiki-concepts-of-building] (placeholder)
+  - [Concepts of building][this-wiki-concepts-of-building]
   - [Concepts of README files][this-wiki-concepts-of-readme-files] (placeholder)
 - [Building stages][this-wiki-building-stages] (placeholder)
 - [How building works][this-wiki-how-building-works] (placeholder)
