@@ -18,7 +18,7 @@ Updated: 2020-12-29
 
 ## Project goals
 
-The main project goal is to create a small automated engine for building sets of configurable Docker images and publishing them on Docker Hub.
+The main project goal is to create a small automated engine for building sets of configurable Docker images and for publishing them on Docker Hub.
 
 ## Project requirements
 
