@@ -1,6 +1,6 @@
 # Headless Ubuntu/Xfce containers with VNC/noVNC (Generation 3)
 
-Updated: 2020-12-27
+Updated: 2020-12-29
 
 ## accetto/ubuntu-vnc-xfce-g3
 
@@ -23,7 +23,7 @@ It is the **third generation** (G3) of my headless images. The general descripti
   - [Concepts of README files][this-wiki-concepts-of-readme-files]
 - [Building stages][this-wiki-building-stages]
 - [How building works][this-wiki-how-building-works]
-- [How CI works][this-wiki-how-ci-works] (placeholder)
+- [How CI works][this-wiki-how-ci-works]
 - [How to build images][this-wiki-how-to-build-images] (placeholder)
 - [How to fork this repository][this-wiki-how-to-fork] (placeholder)
 - Utilities

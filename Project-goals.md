@@ -1,9 +1,10 @@
 # Project goals and requirements
 
-Updated: 2020-12-27
+Updated: 2020-12-29
 
 - [Project goals and requirements](#project-goals-and-requirements)
   - [Project goals](#project-goals)
+  - [Project requirements](#project-requirements)
     - [Efficient re-building and re-publishing](#efficient-re-building-and-re-publishing)
     - [Up-to-date metadata](#up-to-date-metadata)
     - [Fewer Dockerfiles and dependencies](#fewer-dockerfiles-and-dependencies)
@@ -16,6 +17,10 @@ Updated: 2020-12-27
     - [Building on Linux and Windows](#building-on-linux-and-windows)
 
 ## Project goals
+
+The main project goal is to create a small automated engine for building sets of configurable Docker images and publishing them on Docker Hub.
+
+## Project requirements
 
 ### Efficient re-building and re-publishing
 
