@@ -1,6 +1,6 @@
 # Headless Ubuntu/Xfce containers with VNC/noVNC (Generation 3)
 
-Updated: 2020-12-29
+Updated: 2020-12-30
 
 ## accetto/ubuntu-vnc-xfce-g3
 
@@ -10,7 +10,9 @@ Updated: 2020-12-29
 
 This Wiki contains supplementary documentation for the GitHub repository [accetto/ubuntu-vnc-xfce-g3][this-github]. The repository contains resources for building Docker images based on [Ubuntu 20.04 LTS][docker-ubuntu] with [Xfce][xfce] desktop environment and [VNC][tigervnc]/[noVNC][novnc] servers for headless use.
 
-It is the **third generation** (G3) of my headless images. The general description of the main changes and features can be found in the project's [README][this-readme]. The more technical information for developers and image builders will be available in this Wiki.
+This is the **third generation** (G3) of my headless images. The general description of changes and features is in the main [README][this-readme].
+
+The information provided here is more technical and it is intended for developers and image builders.
 
 ***
 
@@ -24,16 +26,10 @@ It is the **third generation** (G3) of my headless images. The general descripti
 - [Building stages][this-wiki-building-stages]
 - [How building works][this-wiki-how-building-works]
 - [How CI works][this-wiki-how-ci-works]
+- [How to fork this repository][this-wiki-how-to-fork]
 - [How to build images][this-wiki-how-to-build-images] (placeholder)
-- [How to fork this repository][this-wiki-how-to-fork] (placeholder)
 - Utilities
   - [Utility `util-readme.sh`][this-wiki-utility-util-readme]
-
-***
-
-Please note that this Wiki ist still under construction.
-
-New content is coming soon!
 
 ***
 

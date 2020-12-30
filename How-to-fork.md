@@ -1,9 +1,145 @@
 # How to fork repository
 
-[ **DRAFT** ]
+Updated: 2020-12-30
 
-Updated: 2020-12-22
+- [How to fork repository](#how-to-fork-repository)
+  - [Introduction](#introduction)
+    - [Engine parts](#engine-parts)
+  - [GitHub repository](#github-repository)
+    - [GitHub repository secrets](#github-repository-secrets)
+    - [GitHub repository personal access tokens](#github-repository-personal-access-tokens)
+  - [Docker Hub builder repository](#docker-hub-builder-repository)
+  - [Docker Hub deployment repositories](#docker-hub-deployment-repositories)
+  - [GitHub gists](#github-gists)
 
-Under construction. This is a placeholder.
+## Introduction
 
-Content coming soon!
+This page describes what is needed to be created and configured after forking or cloning this GitHub repository.
+
+Before reading this page it can be helpful to read the pages [Concepts of building][this-wiki-concepts-of-building], [Building stages][this-wiki-building-stages], [How building works][this-wiki-how-building-works] and [How CI works][this-wiki-how-ci-works] first.
+
+This GitHub repository is the main part of a small automated engine for building sets of configurable Docker images and for publishing them on Docker Hub.
+
+### Engine parts
+
+The complete engine consist of the following parts:
+
+1. One main GitHub repository containing all the resources except the selected Docker image metadata
+2. One main Docker Hub repository used as the **builder repository** fo building the images
+3. One or more Docker Hub repositories used as the **deployment repositories** for publishing the images
+4. One GitHub gist belonging to the **builder repository**
+5. One GitHub gist belonging to all the **deployment repositories**
+
+## GitHub repository
+
+The main GitHub repository (actually this repository [accetto/ubuntu-vnc-xfce-g3][this-github]) is created by forking or cloning it from GitHub the usual way.
+
+The repository contains all necessary resources for building the Docker images except the selected image metadata, that are stored externally by intention.
+
+You can keep this repository private or public.
+
+### GitHub repository secrets
+
+After forking or cloning the repository you have to create the following secrets in the repository (section `Settings/Secrets`):
+
+- DockerHubWebhookBuildRelease (webhook)
+- DOCKERHUB_USERNAME
+- DOCKERHUB_PASSWORD
+
+The detailed description is on the page [Building stages][this-wiki-building-stages].
+
+### GitHub repository personal access tokens
+
+Additionally to the repository secrets described above you need to create also the following secret **personal access tokens** (PTA):
+
+- one PTA with the scope `gist` (for the environment variable [GIST_TOKEN][this-wiki-building-stages])
+- one PTA with the scopes `repo` and `workflow` (for the environment variable [POST_PUSH_WORKFLOW_TOKEN][this-wiki-building-stages])
+
+The actual names of these tokens is not important. Only their values need to be stored into the related environment variables.
+
+The detailed description is on the page [Building stages][this-wiki-building-stages].
+
+It should be understood, that the personal access tokens (PTA) are created not *per repository*, but *per GitHub account*. These tokens could have access to all gists, workflow and repositories of the same GitHub account (owner). Therefore they should be handled as secrets.
+
+The personal access tokens should be created in the section `Settings/Developer settings/Personal access tokens`.
+
+## Docker Hub builder repository
+
+The main Docker Hub repository plays the role of [builder repository][this-wiki-concepts-of-building] (currently [accetto/dev-ubuntu-vnc-xfce-g3][accetto-docker-dev-ubuntu-vnc-xfce-g3]).
+
+It is used for building all the images that are then published to their own [deployment repositories][this-wiki-concepts-of-building].
+
+You have to create this repository on Docker Hub the usual way and you have to connect it to the main GitHub repository described above.
+
+After entering the edit mode by clicking the button `Configure Automated Builds` on the `Builds` tab you have to create the following objects:
+
+- build rules for each [blend][this-wiki-concepts-of-building] you want to build
+- environment variables
+- build trigger (webhook)
+
+The detailed description is on the page [Building stages][this-wiki-building-stages].
+
+You can keep this repository private or public. However, the repository is intended only for building and development, not for public use.
+
+You don't need to create any secrets or personal access tokens (PTA) in this repository.
+
+However, after creating the GitHub gists (see bellow), you will need to come back and store the gist ID values into the related environment variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages].
+
+## Docker Hub deployment repositories
+
+You have to create one or more [deployment repositories][this-wiki-concepts-of-building], where the images will be published.
+
+*Strictly speaking, you could use the same repository for building and deployment, but you would need to do some adjustments in the hook source file `env.rc`. You would also need to care about avoiding possible conflicts by naming the images and tags.*
+
+For example, the current project uses the following deployment repositories:
+
+- for the base images ([accetto/ubuntu-vnc-xfce-g3][accetto-docker-ubuntu-vnc-xfce-g3])
+- for the images with Chromium Browser ([accetto/ubuntu-vnc-xfce-chromium-g3][accetto-docker-ubuntu-vnc-xfce-chromium-g3])
+- for the images with Firefox Browser ([accetto/ubuntu-vnc-xfce-firefox-g3][accetto-docker-ubuntu-vnc-xfce-firefox-g3])
+
+After creating the deployment repositories the usual way you don't need to do anything else. No further configuration is needed.
+
+The deployment repositories do not need to be connected to the main GitHub repository and they can be kept public or private.
+
+You don't need to create any secrets or personal access tokens (PTA) in deployment repositories.
+
+## GitHub gists
+
+The last thing you have to do, is to create two GitHub gists.
+
+One gist will belong to the **builder repository** and the other one to the **deployment repositories**.
+
+It makes no difference which one will become which. The actual assignment is done by storing their ID values into the related variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages] in the **builder repository** (see above). For building on the [local stage][this-wiki-building-stages] they are also stored in the very same environment variables.
+
+The gist ID value can be extracted from its URL.
+
+However, to make the gist assignments more obvious, I recommend to create the first file in each gist manually and use for it some name, which will keep it always at the top position.
+
+For example, in the current project it looks like this:
+
+![image-github-gists-all][this-wiki-image-github-gists-all]
+
+The gists require no further configuration and even creating the first file manually is not required. All content will be maintained automatically by the [building pipeline][this-wiki-how-building-works].
+
+You can keep both gists public or secret.
+
+However, be aware that the secret gists are not really secret, because you can always access them if you know their ID values. These are used, for example, in badge links in README files.
+
+It should be understood, that the gist belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the gist belonging to the **builder repository** are taken into consideration.
+
+***
+
+[this-github]: https://github.com/accetto/ubuntu-vnc-xfce-g3/
+
+[this-wiki-concepts-of-building]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-building
+[this-wiki-concepts-of-readme-files]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-readme-files
+[this-wiki-building-stages]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Building-stages
+[this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
+[this-wiki-how-ci-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-CI-works
+
+[this-wiki-image-github-gists-all]: images/github-gists-01.png
+
+[accetto-docker-dev-ubuntu-vnc-xfce-g3]: https://hub.docker.com/r/accetto/dev-ubuntu-vnc-xfce-g3
+[accetto-docker-ubuntu-vnc-xfce-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-g3
+[accetto-docker-ubuntu-vnc-xfce-chromium-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-chromium-g3
+[accetto-docker-ubuntu-vnc-xfce-firefox-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-g3
