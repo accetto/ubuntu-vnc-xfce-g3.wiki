@@ -1,6 +1,6 @@
 # Headless Ubuntu/Xfce containers with VNC/noVNC (Generation 3)
 
-Updated: 2020-12-30
+Updated: 2020-12-31
 
 ## accetto/ubuntu-vnc-xfce-g3
 
@@ -27,7 +27,9 @@ The information provided here is more technical and it is intended for developer
 - [How building works][this-wiki-how-building-works]
 - [How CI works][this-wiki-how-ci-works]
 - [How to fork this repository][this-wiki-how-to-fork]
-- [How to build images][this-wiki-how-to-build-images] (placeholder)
+- [How to build images][this-wiki-how-to-build-images]
+  - [Check if image refresh is needed][this-wiki-scenario-check-refresh-need]
+  - [Build new image releases][this-wiki-scenario-build-new-releases]
 - Utilities
   - [Utility `util-readme.sh`][this-wiki-utility-util-readme]
 
@@ -41,9 +43,11 @@ The information provided here is more technical and it is intended for developer
 [this-wiki-building-stages]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Building-stages
 [this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
 [this-wiki-how-ci-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-CI-works
-[this-wiki-how-to-build-images]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-to-build-images
 [this-wiki-how-to-fork]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-to-fork
 [this-wiki-utility-util-readme]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Utility-util-readme
+[this-wiki-how-to-build-images]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-to-build-images
+[this-wiki-scenario-check-refresh-need]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Scenario-check-refresh-need
+[this-wiki-scenario-build-new-releases]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Scenario-build-new-releases
 
 [this-docker]: https://hub.docker.com/u/accetto/
 [this-github]: https://github.com/accetto/ubuntu-vnc-xfce-g3
