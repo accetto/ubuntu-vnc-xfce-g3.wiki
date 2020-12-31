@@ -1,6 +1,6 @@
 # How building works
 
-Updated: 2020-12-27
+Updated: 2020-12-31
 
 - [How building works](#how-building-works)
   - [Introduction](#introduction)
@@ -83,7 +83,9 @@ The source files contain additional source code, that is sourced by all hook scr
 
 This file prepares the building environment and is conceptually close to a *configuration file*.
 
-It processes the input arguments `branch` and `blend` and sets all variables, that are necessary for building an image.
+This is the only file you have to adjust after forking or cloning the repository as it is described on the page [How to fork this repository][this-wiki-how-to-fork].
+
+The code processes the input arguments `branch` and `blend` and sets all variables, that are necessary for building an image.
 
 The best description is probably an example of possible source code:
 
@@ -155,7 +157,7 @@ esac
 
 ```
 
-If building locally, the arguments are provided as usual:
+If building locally, the arguments are provided on command line:
 
 ```bash
 ./docker/hooks/build dev vnc
@@ -282,12 +284,8 @@ However, if you only want to publish the up-to-date README file without updating
 [this-wiki-concepts-of-building]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-building
 [this-wiki-concepts-of-readme-files]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-readme-files
 [this-wiki-building-stages]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Building-stages
+[this-wiki-how-to-fork]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-to-fork
 [this-wiki-utility-util-readme]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Utility-util-readme
-
-
-
-
-
 
 [docker-doc-autobuild-advanced]: https://docs.docker.com/docker-hub/builds/advanced/
 [docker-doc-build-with-buildkit]: https://docs.docker.com/develop/develop-images/build_enhancements/
@@ -295,4 +293,3 @@ However, if you only want to publish the up-to-date README file without updating
 [this-wiki]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki
 [this-wiki-how-to-build-images]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Howto-build-images
 [this-wiki-version-sticker]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Version-sticker
-

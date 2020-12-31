@@ -1,11 +1,12 @@
 # How to fork repository
 
-Updated: 2020-12-30
+Updated: 2020-12-31
 
 - [How to fork repository](#how-to-fork-repository)
   - [Introduction](#introduction)
     - [Engine parts](#engine-parts)
   - [GitHub repository](#github-repository)
+    - [Adjusting `env.rc`](#adjusting-envrc)
     - [GitHub repository secrets](#github-repository-secrets)
     - [GitHub repository personal access tokens](#github-repository-personal-access-tokens)
   - [Docker Hub builder repository](#docker-hub-builder-repository)
@@ -37,6 +38,45 @@ The main GitHub repository (actually this repository [accetto/ubuntu-vnc-xfce-g3
 The repository contains all necessary resources for building the Docker images except the selected image metadata, that are stored externally by intention.
 
 You can keep this repository private or public.
+
+### Adjusting `env.rc`
+
+The first thing you have to do after forking or cloning the repository is to adjust the hook source file `env.rc`. This is the only file you have to modify to your needs.
+
+You have to replace the repository owner `accetto` by your account name:
+
+```bash
+declare _owner="accetto"
+```
+
+Then you have to replace the name of the builder repository `dev-ubuntu-vnc-xfce-g3` by the name of your builder repository:
+
+```bash
+DOCKER_REPO=${DOCKER_REPO:-${_owner}/dev-ubuntu-vnc-xfce-g3}
+```
+
+If you have renamed the main GitHub repository after cloning it, then you have to adjust the name and maybe also the branch of the GitHub repository containing the CI workflows. In the original code it is the repository `ubuntu-vnc-xfce-g3` and the `master` branch:
+
+```bash
+POST_PUSH_WORKFLOW_REPO=${POST_PUSH_WORKFLOW_REPO:-"ubuntu-vnc-xfce-g3"}
+POST_PUSH_WORKFLOW_BRANCH=${POST_PUSH_WORKFLOW_BRANCH:-"master"}
+```
+
+The last thing you have to adjust are the names of the deployment repositories. Modify the code lines that look like the following ones from the original code:
+
+```bash
+_deploy_repo="${_owner}/ubuntu-vnc-xfce-g3"
+
+_deploy_repo="${_owner}/ubuntu-vnc-xfce-chromium-g3"
+
+_deploy_repo="${_owner}/ubuntu-vnc-xfce-firefox-g3"
+```
+
+After these changes the engine will use your GitHub repository, your Docker Hub builder repository and your CI workflows. It will also publish the images to your Docker Hub deployment repositories.
+
+*Strictly speaking, you could go also without the builder repository, if you would prefer to build the images only locally and push them into the deployment repositories from the local stage. However, this is not the primary scenario of this project and it will not be described here.*
+
+*It is also possible to use the same Docker Hub repository as the builder and deployment repository. This scenario will also not be described here.*
 
 ### GitHub repository secrets
 

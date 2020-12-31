@@ -1,6 +1,6 @@
 # Concepts of building
 
-Updated: 2020-12-30
+Updated: 2020-12-31
 
 - [Concepts of building](#concepts-of-building)
   - [Introduction](#introduction)
@@ -78,6 +78,8 @@ There is a single repository, which is used for building all the images. It is r
 The *builder repository* repository is not intended for public use and it could be kept private. The related GitHub repository could be also kept private.
 
 The Dockerfile and the README file, that are automatically published by the auto-builder on Docker Hub, are irrelevant.
+
+*Strictly speaking, you could go also without the builder repository, if you would prefer to build the images only locally and push them into the deployment repositories from the local stage. However, this is not the primary scenario of this project and it will not be described here.*
 
 ### Concept of deployment repositories
 
