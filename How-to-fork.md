@@ -1,8 +1,8 @@
-# How to fork repository
+# How to fork this repository
 
 Updated: 2020-12-31
 
-- [How to fork repository](#how-to-fork-repository)
+- [How to fork this repository](#how-to-fork-this-repository)
   - [Introduction](#introduction)
     - [Engine parts](#engine-parts)
   - [GitHub repository](#github-repository)
@@ -161,6 +161,8 @@ For example, in the current project it looks like this:
 
 ![image-github-gists-all][this-wiki-image-github-gists-all]
 
+The gists do not really have names, but I've quasi-named them [@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder] and [@@ubuntu-vnc-xfce-g3-deployment][accetto-github-gist-ubuntu-vnc-xfce-g3-deployment].
+
 The gists require no further configuration and even creating the first file manually is not required. All content will be maintained automatically by the [building pipeline][this-wiki-how-building-works].
 
 You can keep both gists public or secret.
@@ -185,3 +187,6 @@ It should be understood, that the gist belonging to the **deployment repositorie
 [accetto-docker-ubuntu-vnc-xfce-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-g3
 [accetto-docker-ubuntu-vnc-xfce-chromium-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-chromium-g3
 [accetto-docker-ubuntu-vnc-xfce-firefox-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-g3
+
+[accetto-github-gist-ubuntu-vnc-xfce-g3-builder]: https://gist.github.com/accetto/85dc7b7203d3153b53716f77f6f3d550
+[accetto-github-gist-ubuntu-vnc-xfce-g3-deployment]: https://gist.github.com/accetto/0a15ef0eb6add3a671bb2916b0d2b9d3
