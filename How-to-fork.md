@@ -55,6 +55,8 @@ Then you have to replace the name of the builder repository `dev-ubuntu-vnc-xfce
 DOCKER_REPO=${DOCKER_REPO:-${_owner}/dev-ubuntu-vnc-xfce-g3}
 ```
 
+It should be noticed, that the images built on the local stage also get the name of the builder repository.
+
 If you have renamed the main GitHub repository after cloning it, then you have to adjust the name and maybe also the branch of the GitHub repository containing the CI workflows. In the original code it is the repository `ubuntu-vnc-xfce-g3` and the `master` branch:
 
 ```bash
