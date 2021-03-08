@@ -1,6 +1,6 @@
 # How to fork this repository
 
-Updated: 2020-12-31
+Updated: 2021-03-08
 
 - [How to fork this repository](#how-to-fork-this-repository)
   - [Introduction](#introduction)
@@ -28,8 +28,8 @@ The complete engine consist of the following parts:
 1. One main GitHub repository containing all the resources except the selected Docker image metadata
 2. One main Docker Hub repository used as the **builder repository** fo building the images
 3. One or more Docker Hub repositories used as the **deployment repositories** for publishing the images
-4. One GitHub gist belonging to the **builder repository**
-5. One GitHub gist belonging to all the **deployment repositories**
+4. One GitHub Gist belonging to the **builder repository**
+5. One GitHub Gist belonging to all the **deployment repositories**
 
 ## GitHub repository
 
@@ -125,7 +125,7 @@ You can keep this repository private or public. However, the repository is inten
 
 You don't need to create any secrets or personal access tokens (PTA) in this repository.
 
-However, after creating the GitHub gists (see bellow), you will need to come back and store the gist ID values into the related environment variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages].
+However, after creating the GitHub gists (see bellow), you will need to come back and store the GitHub Gist ID values into the related environment variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages].
 
 ## Docker Hub deployment repositories
 
@@ -149,13 +149,13 @@ You don't need to create any secrets or personal access tokens (PTA) in deployme
 
 The last thing you have to do, is to create two GitHub gists.
 
-One gist will belong to the **builder repository** and the other one to the **deployment repositories**.
+One GitHub Gist will belong to the **builder repository** and the other one to the **deployment repositories**.
 
 It makes no difference which one will become which. The actual assignment is done by storing their ID values into the related variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages] in the **builder repository** (see above). For building on the [local stage][this-wiki-building-stages] they are also stored in the very same environment variables.
 
-The gist ID value can be extracted from its URL.
+The GitHub Gist ID value can be extracted from its URL.
 
-However, to make the gist assignments more obvious, I recommend to create the first file in each gist manually and use for it some name, which will keep it always at the top position.
+However, to make the GitHub Gist assignments more obvious, I recommend to create the first file in each GitHub Gist manually and use for it some name, which will keep it always at the top position.
 
 For example, in the current project it looks like this:
 
@@ -169,7 +169,7 @@ You can keep both gists public or secret.
 
 However, be aware that the secret gists are not really secret, because you can always access them if you know their ID values. These are used, for example, in badge links in README files.
 
-It should be understood, that the gist belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the gist belonging to the **builder repository** are taken into consideration.
+It should be understood, that the GitHub Gist belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the GitHub Gist belonging to the **builder repository** are taken into consideration.
 
 ***
 

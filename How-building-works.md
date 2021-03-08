@@ -1,6 +1,6 @@
 # How building works
 
-Updated: 2020-12-31
+Updated: 2021-03-08
 
 - [How building works](#how-building-works)
   - [Introduction](#introduction)
@@ -202,11 +202,11 @@ This script overrides the default `pre_build` handler on Docker Hub.
 
 It builds the first **helper image**, gets the current `verbose version sticker` value and stores it into a helper file.
 
-Then it gets the `verbose version sticker` value of the previous image release from the GitHub gist belonging to the `builder repository` and also stores it into a helper file.
+Then it gets the `verbose version sticker` value of the previous image release from the GitHub Gist belonging to the `builder repository` and also stores it into a helper file.
 
 The contents of the both helper files are then compared and if they are the same, then an another helper file with the meaning of `demand building stop` is created.
 
-The comparison can be overridden and the image re-building can be forced by setting the environment variable `FORCE_BUILDING=1`.
+The comparison can be overridden and the image re-building can be forced by setting the environment variable `FORCE_BUILDING=1`. The opposite effect has the environment variable `PROHIBIT_BUILDING`.
 
 If building process should continue, then the `short version sticker` value is generated using the helper image and it is also stored into a helper file.
 
@@ -222,7 +222,7 @@ As it can be seen from the actual source code, this script can process also addi
 ./docker/hooks/pre_build dev vnc --no-cache
 ```
 
-This script is actually the only one you have to execute, if you only need to find out, if refreshing the image is necessary.
+This script is actually the only one you have to execute, if you only need to check, if refreshing the image is necessary.
 
 It should be noticed, that the helper image name has the name and the tag of the `builder repository`. Only its name has an additional suffix (`_helper` by default).
 
@@ -266,9 +266,9 @@ However, this can be partially overridden and the **publishing of readme file** 
 
 In normal course the script begins with getting the values of the labels `created` and `version-sticker` (the short version sticker) from the **final image**. The current value of the `verbose version sticker` is got from the helper file created by the `pre_build` hook script.
 
-All three values are then published to the GitHub gist belonging to the `builder repository`.
+All three values are then published to the GitHub Gist belonging to the `builder repository`.
 
-The same three values are then published to the GitHub gist belonging to the `deployment repository`. This is done for each `deployment tag`.
+The same three values are then published to the GitHub Gist belonging to the `deployment repository`. This is done for each `deployment tag`.
 
 The published data include the JSON endpoints of the badges used in the README file.
 

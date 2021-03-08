@@ -1,6 +1,6 @@
 # Building stages
 
-Updated: 2020-12-27
+Updated: 2021-03-08
 
 - [Building stages](#building-stages)
   - [Introduction](#introduction)
@@ -19,6 +19,7 @@ Updated: 2020-12-27
       - [Variable `POST_PUSH_WORKFLOW_BRANCH`](#variable-post_push_workflow_branch)
       - [Variable `FORCE_BUILDING`](#variable-force_building)
       - [Variable `FORCE_README_PUBLISHING`](#variable-force_readme_publishing)
+      - [Variable `PROHIBIT_BUILDING`](#variable-prohibit_building)
       - [Variable `VERSION_STICKER_PREFIX`](#variable-version_sticker_prefix)
       - [Variable `VERSION_STICKER_SUFFIX`](#variable-version_sticker_suffix)
     - [Secret environment variables](#secret-environment-variables)
@@ -91,6 +92,7 @@ The following variables are optional:
 
 - FORCE_BUILDING=(0|1)
 - FORCE_README_PUBLISHING=(0|1)
+- PROHIBIT_BUILDING=(0|1)
 
 ### Section `Build triggers`
 
@@ -152,11 +154,11 @@ This variable should be set to **1** to ensure, that the [BuildKit][docker-doc-b
 
 #### Variable `GIST_ID`
 
-This is the ID of the Github gist, which belongs to the **builder repository**. It stores metadata used by building the images.
+This is the ID of the Github Gist, which belongs to the **builder repository**. It stores metadata used by building the images.
 
 #### Variable `DEPLOY_GIST_ID`
 
-This is the ID of the GitHub gist, which belongs to the **deployment repositories**. It contains metadata for the published images, e.g. JSON endpoints for the badges.
+This is the ID of the GitHub Gist, which belongs to the **deployment repositories**. It contains metadata for the published images, e.g. JSON endpoints for the badges.
 
 #### Variable `POST_PUSH_WORKFLOW_REPO`
 
@@ -173,6 +175,10 @@ If set to **1**, then the image will be built and pushed into its deployment rep
 #### Variable `FORCE_README_PUBLISHING`
 
 If set to **1**, then the README file will be re-published even if the image has not been re-built and pushed into its deployment repository.
+
+#### Variable `PROHIBIT_BUILDING`
+
+If set to **1**, then the image will not be built and pushed into its deployment repository even if its `verbose version sticker` value has changed since its last release.
 
 #### Variable `VERSION_STICKER_PREFIX`
 

@@ -1,6 +1,6 @@
 # Concepts of building
 
-Updated: 2020-12-31
+Updated: 2021-03-08
 
 - [Concepts of building](#concepts-of-building)
   - [Introduction](#introduction)
@@ -109,7 +109,7 @@ Currently there the following kinds of metadata stored in the gists:
 - JSON endpoint for the `version-sticker` badge, which is the *short version sticker* value
 - content of the *verbose version sticker*, which is used by the building pipeline and which is also linked with the `version-sticker` badge in the README file
 
-It should be understood, that the gist belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the gist belonging to the **builder repository** are taken into consideration.
+It should be understood, that the GitHub Gist belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the GitHub Gist belonging to the **builder repository** are taken into consideration.
 
 ## Other building concepts
 

@@ -1,6 +1,6 @@
 # Check if image refresh is needed
 
-Updated: 2020-12-31
+Updated: 2021-03-08
 
 - [Check if image refresh is needed](#check-if-image-refresh-is-needed)
   - [Introduction](#introduction)
@@ -17,7 +17,7 @@ They are two approaches to this question.
 
 We can generate the up-to-date **verbose version sticker** value and compare it *per human* with the value currently published on Docker Hub. We will call this way [Decision by human](#decision-by-human).
 
-The other approach is to do the comparison *per machine*. The only difference is, that *the machine* will need to use the values from the gist belonging to the builder repository. We will call this scenario [Decision by machine](#decision-by-machine).
+The other approach is to do the comparison *per machine*. The only difference is, that *the machine* will need to use the values from the GitHub Gist belonging to the builder repository. We will call this scenario [Decision by machine](#decision-by-machine).
 
 You will notice, that in these scenarios no permanent images are created. Indeed, only a temporary helper image is needed to answer the question.
 
@@ -86,7 +86,7 @@ Next we will go to the image [accetto/ubuntu-vnc-xfce-g3-firefox][accetto-docker
 
 *At the time of writing, the values are the same. However, if you will perform this scenario later, there will be probably differences.*
 
-You can spot the sentence `Verbose version sticker has changed, a new image will be built.`, which has no real meaning in this case. We haven't prepared the environment, so the hook script could not access the gist belonging to the builder repository even if it would exist.
+You can spot the sentence `Verbose version sticker has changed, a new image will be built.`, which has no real meaning in this case. We haven't prepared the environment, so the hook script could not access the GitHub Gist belonging to the builder repository even if it would exist.
 
 Therefore the helper file `scrap-version_sticker-verbose_previous.tmp`, which has been created in the folder `./docker/`, is empty.
 
@@ -110,11 +110,11 @@ The same naming rules are followed in all cases. However, the helper image name 
 
 This is actually the case of simulating the building on Docker Hub stage locally.
 
-The decision making is very similar to the one described above, only the **previous verbose version sticker value** is got from the gist belonging to the **builder repository**.
+The decision making is very similar to the one described above, only the **previous verbose version sticker value** is got from the GitHub Gist belonging to the **builder repository**.
 
-Because of that, it is required, that the gist exists and that the previous verbose version sticker value has been already published on it.
+Because of that, it is required, that the GitHub Gist exists and that the previous verbose version sticker value has been already published on it.
 
-We would also need to prepare the environment, so *the machine* can access the gist. That part is not hard. We only need to set the environment variable [GIST_ID][this-wiki-building-stages]. We can do it directly in the terminal window or we can source the file `secrets.rc`, which we had previously prepared.
+We would also need to prepare the environment, so *the machine* can access the GitHub Gist. That part is not hard. We only need to set the environment variable [GIST_ID][this-wiki-building-stages]. We can do it directly in the terminal window or we can source the file `secrets.rc`, which we had previously prepared.
 
 Here are both ways of doing it:
 
@@ -126,9 +126,9 @@ wiki-g3-examples> export GIST_ID=<your-value-comes-here>
 wiki-g3-examples> source ./docker/hooks/secrets.rc
 ```
 
-However, at this moment I want to spare some time and I will not create the gist for the sample builder repository `wiki-g3-builder` yet.
+However, at this moment I want to spare some time and I will not create the GitHub Gist for the sample builder repository `wiki-g3-builder` yet.
 
-I'll use the gist [accetto/@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder], which belongs to my current builder repository [accetto/dev-ubuntu-vnc-xfce-g3][accetto-docker-dev-ubuntu-vnc-xfce-g3]. The output will be very similar to the one for the sample repository `wiki-g3-builder`.
+I'll use the GitHub Gist [accetto/@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder], which belongs to my current builder repository [accetto/dev-ubuntu-vnc-xfce-g3][accetto-docker-dev-ubuntu-vnc-xfce-g3]. The output will be very similar to the one for the sample repository `wiki-g3-builder`.
 
 The course of action is almost the same as described before.
 
@@ -187,6 +187,8 @@ There is also a new helper file named `scrap-demand-stop-building`.
 The file is empty, but its sheer presence would cause, that the rest of the [building pipeline][this-wiki-how-building-works] would be skipped.
 
 This behavior can be overridden by deleting the file or by setting the environment variable [FORCE_BUILDING][this-wiki-building-stages].
+
+Similarly, setting the environment variable [PROHIBIT_BUILDING][this-wiki-building-stages] will prevent the building and pushing of the image.
 
 ***
 

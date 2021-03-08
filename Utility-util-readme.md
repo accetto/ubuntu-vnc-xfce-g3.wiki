@@ -1,6 +1,6 @@
 # Utility `util-readme.sh`
 
-Updated: 2020-12-26
+Updated: 2021-03-08
 
 - [Utility `util-readme.sh`](#utility-util-readmesh)
   - [Introduction](#introduction)
@@ -106,7 +106,7 @@ The command uses the following options:
 - `readme` is the name of the file containing the main README part
 - `template` is the name of the templated appendix file
 - `limit` is the max. length of the final README file in bytes
-- `gist` is the GitHub gist ID containing the metadata, e.g. the badge JSON endpoints
+- `gist` is the GitHub Gist ID containing the metadata, e.g. the badge JSON endpoints
 - `secrets` is an optional file containing the required environment variables and secrets
 
 The detailed description of the options is below.
@@ -186,9 +186,9 @@ Please note that the folder `.secrets` is not committed into the GitHub reposito
 
 ### Option `gist`
 
-This is the ID value of the GitHub gist belonging to the target Docker Hub repository.
+This is the ID value of the GitHub Gist belonging to the target Docker Hub repository.
 
-The gist contains the metadata used by the templated appendix of the README file, e.g. the badge JSON endpoints.
+The GitHub Gist contains the metadata used by the templated appendix of the README file, e.g. the badge JSON endpoints.
 
 This value overrides the value alternatively provided by the `secrets` file.
 
