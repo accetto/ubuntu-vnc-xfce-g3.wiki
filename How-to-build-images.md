@@ -1,8 +1,25 @@
 # How to build images
 
-Updated: 2020-12-31
+Updated: 2021-03-18
+
+## TL;DR
+
+The fastest way to build the images locally:
+
+```shell
+### PWD = project root
+./docker/hooks/build dev latest
+./docker/hooks/build dev latest-chromium
+./docker/hooks/build dev latest-firefox
+```
+
+For more see the detailed description below.
+
+## Table of contents
 
 - [How to build images](#how-to-build-images)
+  - [TL;DR](#tldr)
+  - [Table of contents](#table-of-contents)
   - [Introduction](#introduction)
   - [Preparing stages](#preparing-stages)
     - [Preparing local stage](#preparing-local-stage)

@@ -1,8 +1,26 @@
 # Utility `util-readme.sh`
 
-Updated: 2021-03-08
+Updated: 2021-03-18
+
+## TL;DR
+
+Publish templated **short README** files to Docker Hub:
+
+```shell
+### PWD = <project root>/utils
+### for preview replace 'publish' by 'preview'
+./util-readme.sh --repo accetto/ubuntu-vnc-xfce-g3 --context=../docker/xfce -- publish
+./util-readme.sh --repo accetto/ubuntu-vnc-xfce-chromium-g3 --context=../docker/xfce-chromium -- publish
+./util-readme.sh --repo accetto/ubuntu-vnc-xfce-firefox-g3 --context=../docker/xfce-firefox -- publish
+```
+
+For more see the detailed description below.
+
+## Table of contents
 
 - [Utility `util-readme.sh`](#utility-util-readmesh)
+  - [TL;DR](#tldr)
+  - [Table of contents](#table-of-contents)
   - [Introduction](#introduction)
   - [Version and help](#version-and-help)
   - [Positional argument `command`](#positional-argument-command)
