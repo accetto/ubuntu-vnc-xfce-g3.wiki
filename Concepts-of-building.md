@@ -1,6 +1,6 @@
 # Concepts of building
 
-Updated: 2021-03-08
+Updated: 2021-03-26
 
 - [Concepts of building](#concepts-of-building)
   - [Introduction](#introduction)
@@ -43,7 +43,7 @@ In the first step a **helper image** is built. It is used only for getting the c
 
 The value of the **verbose version sticker** is then compared with the value of the previously published build of the image. If there is no change, then there is no need to refresh the image and the other parts of the building pipeline can be skipped.
 
-For this concept to work, there is a need of persisting the *verbose version sticker* values somewhere outside the image. The current implementation of the pipeline uses GitHub gists.
+For this concept to work, there is a need of persisting the *verbose version sticker* values somewhere outside the image. The current implementation of the pipeline uses GitHub Gists.
 
 Strictly speaking, building the helper image is only necessary, if the final image needs to be labeled with the up-to-date value of the **short version sticker**. Otherwise the first building step can be skipped completely.
 
@@ -101,9 +101,9 @@ There should be two independent metadata stores - one for the **builder reposito
 
 Both metadata stores could be private or public.
 
-Any persistent store could be used, but the current implementation uses GitHub gists.
+Any persistent store could be used, but the current implementation uses GitHub Gists.
 
-Currently there the following kinds of metadata stored in the gists:
+Currently there the following kinds of metadata stored in the GitHub Gists:
 
 - JSON endpoint for the `created` badge, which is the time and date when the final image has been built
 - JSON endpoint for the `version-sticker` badge, which is the *short version sticker* value

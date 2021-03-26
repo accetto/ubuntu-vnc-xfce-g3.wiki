@@ -1,6 +1,6 @@
 # How to fork this repository
 
-Updated: 2021-03-08
+Updated: 2021-03-26
 
 - [How to fork this repository](#how-to-fork-this-repository)
   - [Introduction](#introduction)
@@ -11,7 +11,7 @@ Updated: 2021-03-08
     - [GitHub repository personal access tokens](#github-repository-personal-access-tokens)
   - [Docker Hub builder repository](#docker-hub-builder-repository)
   - [Docker Hub deployment repositories](#docker-hub-deployment-repositories)
-  - [GitHub gists](#github-gists)
+  - [GitHub Gists](#github-gists)
 
 ## Introduction
 
@@ -101,7 +101,7 @@ The actual names of these tokens is not important. Only their values need to be 
 
 The detailed description is on the page [Building stages][this-wiki-building-stages].
 
-It should be understood, that the personal access tokens (PTA) are created not *per repository*, but *per GitHub account*. These tokens could have access to all gists, workflow and repositories of the same GitHub account (owner). Therefore they should be handled as secrets.
+It should be understood, that the personal access tokens (PTA) are created not *per repository*, but *per GitHub account*. These tokens could have access to all GitHub Gists, workflow and repositories of the same GitHub account (owner). Therefore they should be handled as secrets.
 
 The personal access tokens should be created in the section `Settings/Developer settings/Personal access tokens`.
 
@@ -125,7 +125,7 @@ You can keep this repository private or public. However, the repository is inten
 
 You don't need to create any secrets or personal access tokens (PTA) in this repository.
 
-However, after creating the GitHub gists (see bellow), you will need to come back and store the GitHub Gist ID values into the related environment variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages].
+However, after creating the GitHub Gists (see bellow), you will need to come back and store the GitHub Gist ID values into the related environment variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages].
 
 ## Docker Hub deployment repositories
 
@@ -145,9 +145,9 @@ The deployment repositories do not need to be connected to the main GitHub repos
 
 You don't need to create any secrets or personal access tokens (PTA) in deployment repositories.
 
-## GitHub gists
+## GitHub Gists
 
-The last thing you have to do, is to create two GitHub gists.
+The last thing you have to do, is to create two GitHub Gists.
 
 One GitHub Gist will belong to the **builder repository** and the other one to the **deployment repositories**.
 
@@ -161,13 +161,13 @@ For example, in the current project it looks like this:
 
 ![image-github-gists-all][this-wiki-image-github-gists-all]
 
-The gists do not really have names, but I've quasi-named them [@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder] and [@@ubuntu-vnc-xfce-g3-deployment][accetto-github-gist-ubuntu-vnc-xfce-g3-deployment].
+The GitHub Gists do not really have names, but I've quasi-named them [@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder] and [@@ubuntu-vnc-xfce-g3-deployment][accetto-github-gist-ubuntu-vnc-xfce-g3-deployment].
 
-The gists require no further configuration and even creating the first file manually is not required. All content will be maintained automatically by the [building pipeline][this-wiki-how-building-works].
+The GitHub Gists require no further configuration and even creating the first file manually is not required. All content will be maintained automatically by the [building pipeline][this-wiki-how-building-works].
 
-You can keep both gists public or secret.
+You can keep both GitHub Gists public or secret.
 
-However, be aware that the secret gists are not really secret, because you can always access them if you know their ID values. These are used, for example, in badge links in README files.
+However, be aware that the secret GitHub Gists are not really secret, because you can always access them if you know their ID values. These are used, for example, in badge links in README files.
 
 It should be understood, that the GitHub Gist belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the GitHub Gist belonging to the **builder repository** are taken into consideration.
 

@@ -1,6 +1,6 @@
 # How building works
 
-Updated: 2021-03-08
+Updated: 2021-03-26
 
 - [How building works](#how-building-works)
   - [Introduction](#introduction)
@@ -272,11 +272,11 @@ The same three values are then published to the GitHub Gist belonging to the `de
 
 The published data include the JSON endpoints of the badges used in the README file.
 
-After updating the gists, the script triggers the GitHub Actions workflow, which generates the up-to-date README file and publishes it to the `deployment repository` on Docker Hub.
+After updating the GitHub Gists, the script triggers the GitHub Actions workflow, which generates the up-to-date README file and publishes it to the `deployment repository` on Docker Hub.
 
-By building locally, you do not need to execute this script. Only if you really want to update the GitHub gists and to publish the up-to-date README to Docker Hub.
+By building locally, you do not need to execute this script. Only if you really want to update the GitHub Gists and to publish the up-to-date README to Docker Hub.
 
-However, if you only want to publish the up-to-date README file without updating the gists, then you can use the utility [util-readme.sh][this-wiki-utility-util-readme]. It allows previewing and publishing of README files from the local computer.
+However, if you only want to publish the up-to-date README file without updating the GitHub Gists, then you can use the utility [util-readme.sh][this-wiki-utility-util-readme]. It allows previewing and publishing of README files from the local computer.
 
 ***
 

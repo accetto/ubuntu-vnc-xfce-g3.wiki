@@ -45,7 +45,7 @@ The complete environment configuration is described on the page [How to fork thi
 
 However, the typical scenarios described here require only very few adjustments after the repository has been cloned from GitHub.
 
-If you are interested only in local building, you even don't need any Docker Hub repositories or gists described on the page [How to fork this repository][this-wiki-how-to-fork]. You can just build the images and push them where you want or don't push them at all.
+If you are interested only in local building, you even don't need any Docker Hub repositories or GitHub Gists described on the page [How to fork this repository][this-wiki-how-to-fork]. You can just build the images and push them where you want or don't push them at all.
 
 ### Preparing local stage
 

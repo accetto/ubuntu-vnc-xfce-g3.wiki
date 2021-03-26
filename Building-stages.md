@@ -1,6 +1,6 @@
 # Building stages
 
-Updated: 2021-03-08
+Updated: 2021-03-26
 
 - [Building stages](#building-stages)
   - [Introduction](#introduction)
@@ -118,7 +118,7 @@ Some examples:
 
 - It is possible to build the final images and push them into their deployment repositories on Docker Hub.
 
-- It is possible to build images for private local use, skipping updating the metadata, gists and pushing to Docker Hub.
+- It is possible to build images for private local use, skipping updating the metadata, GitHub Gists and pushing to Docker Hub.
 
 - It is possible to modify and debug the hook scripts, Dockerfiles, the startup script and do all the stuff developers need to do.
 
@@ -192,15 +192,15 @@ Defines the string, which will be used as the suffix of the `short version stick
 
 #### Variable `GIST_TOKEN`
 
-This secret allows access and manipulation of the GitHub gists.
+This secret allows access and manipulation of the GitHub Gists.
 
 Its value is the GitHub PAT (personal access token) secret value, which is created in the GitHub repository (Settings/Developer settings/Personal access tokens).
 
-The name of the PAT is not important, but it must have the `gist` scope permission, allowing to access gists.
+The name of the PAT is not important, but it must have the `gist` scope permission, allowing to access GitHub Gists.
 
-It should be understood that this PAT could have access to all gists of the same GitHub owner (account).
+It should be understood that this PAT could have access to all GitHub Gists of the same GitHub owner (account).
 
-This secret is created on GitHub and used on Docker Hub or locally for accessing the gists on GitHub.
+This secret is created on GitHub and used on Docker Hub or locally for accessing the GitHub Gists.
 
 #### Variable `POST_PUSH_WORKFLOW_TOKEN`
 
