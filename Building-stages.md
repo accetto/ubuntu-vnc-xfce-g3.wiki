@@ -1,6 +1,6 @@
 # Building stages
 
-Updated: 2021-03-26
+Updated: 2021-03-27
 
 - [Building stages](#building-stages)
   - [Introduction](#introduction)
@@ -20,6 +20,7 @@ Updated: 2021-03-26
       - [Variable `FORCE_BUILDING`](#variable-force_building)
       - [Variable `FORCE_README_PUBLISHING`](#variable-force_readme_publishing)
       - [Variable `PROHIBIT_BUILDING`](#variable-prohibit_building)
+      - [Variable `PROHIBIT_README_PUBLISHING`](#variable-prohibit_readme_publishing)
       - [Variable `VERSION_STICKER_PREFIX`](#variable-version_sticker_prefix)
       - [Variable `VERSION_STICKER_SUFFIX`](#variable-version_sticker_suffix)
     - [Secret environment variables](#secret-environment-variables)
@@ -93,6 +94,7 @@ The following variables are optional:
 - FORCE_BUILDING=(0|1)
 - FORCE_README_PUBLISHING=(0|1)
 - PROHIBIT_BUILDING=(0|1)
+- PROHIBIT_README_PUBLISHING=(0|1)
 
 ### Section `Build triggers`
 
@@ -179,6 +181,10 @@ If set to **1**, then the README file will be re-published even if the image has
 #### Variable `PROHIBIT_BUILDING`
 
 If set to **1**, then the image will not be built and pushed into its deployment repository even if its `verbose version sticker` value has changed since its last release.
+
+#### Variable `PROHIBIT_README_PUBLISHING`
+
+If set to **1**, then the `post_push` hook script will not trigger the GitHub Actions workflow `dockerhub-post-push.yml`, which publishes the readme file to Docker Hub. This can be useful by testing on Docker Hub or by building from non-default branches.
 
 #### Variable `VERSION_STICKER_PREFIX`
 
