@@ -222,7 +222,7 @@ As it can be seen from the actual source code, this script can process also addi
 ./docker/hooks/pre_build dev vnc --no-cache
 ```
 
-This script is actually the only one you have to execute, if you only need to check, if refreshing the image is necessary.
+This script is actually the only one you have to execute if you only want to check, if refreshing the image is necessary.
 
 It should be noticed, that the helper image name has the name and the tag of the `builder repository`. Only its name has an additional suffix (`_helper` by default).
 
