@@ -1,6 +1,6 @@
 # Concepts of building
 
-Updated: 2021-03-26
+Updated: 2021-04-13
 
 - [Concepts of building](#concepts-of-building)
   - [Introduction](#introduction)
@@ -73,13 +73,15 @@ In practice, both repository roles could be played by a single Docker Hub reposi
 
 ### Concept of builder repository
 
-There is a single repository, which is used for building all the images. It is referenced as a **builder repository**. This repository is bound to the GitHub repository containing the necessary resources.
+There is a repository, which is used for building the images. It is referenced as a **builder repository**. This repository is bound to the GitHub repository, which contains the necessary resources.
 
-The *builder repository* repository is not intended for public use and it could be kept private. The related GitHub repository could be also kept private.
+The *builder repository* repository is not intended for public use and it can be kept private. The related GitHub repository can also be kept private.
 
-The Dockerfile and the README file, that are automatically published by the auto-builder on Docker Hub, are irrelevant.
+The Dockerfile and the README files in the builder repository, that will be automatically published by the auto-builder on Docker Hub, are irrelevant.
 
 *Strictly speaking, you could go also without the builder repository, if you would prefer to build the images only locally and push them into the deployment repositories from the local stage. However, this is not the primary scenario of this project and it will not be described here.*
+
+*There are also some other real world challenges. For example, there is a limit of max. 25 autobuild rules on Docker Hub (free plan), even if it is not documented. However, you can easily circumvent this by using multiple builder repositories as it is described on the page [Building stages][this-wiki-building-stages].*
 
 ### Concept of deployment repositories
 
@@ -131,5 +133,6 @@ This concept is related to the [concept of features][this-wiki-concepts-of-docke
 ***
 
 [this-wiki-project-goals]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Project-goals
+[this-wiki-building-stages]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Building-stages
 [this-wiki-concepts-of-dockerfiles]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-dockerfiles
 [this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works

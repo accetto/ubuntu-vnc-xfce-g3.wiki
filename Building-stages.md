@@ -1,6 +1,6 @@
 # Building stages
 
-Updated: 2021-03-27
+Updated: 2021-04-13
 
 - [Building stages](#building-stages)
   - [Introduction](#introduction)
@@ -9,6 +9,7 @@ Updated: 2021-03-27
     - [Section `Build rules`](#section-build-rules)
     - [Section `Build environment variables`](#section-build-environment-variables)
     - [Section `Build triggers`](#section-build-triggers)
+    - [Circumventing limit of 25 auto-builder rules](#circumventing-limit-of-25-auto-builder-rules)
   - [Local stage](#local-stage)
   - [Environment variables](#environment-variables)
     - [Non-secret variables](#non-secret-variables)
@@ -105,6 +106,20 @@ This sections contains a definition of the webhook, which can be used for trigge
 The name of the webhook is not important, but its value from the field `Trigger Url` should be defined as a GitHub Actions secret as it is described below.
 
 It should be understood, that the webhook will trigger all the auto-builder rules defined in the section `Build rules`.
+
+### Circumventing limit of 25 auto-builder rules
+
+There is a limit of max. 25 auto-builder rules on Docker Hub (free plan), even if it is not documented.
+
+If you need more rules in the builder repository, you can use multiple builder repositories, that are all bound to the same source GitHub repository.
+
+All these sibling builder repositories should be configured exactly the same with the exception of the webhooks, that must be unique.
+
+Then there are only two other small adjustments you have to do:
+
+1. In the source GitHub repository you have to add webhook secrets for the new builder repositories (as described [bellow](#docker-hub-webhook)).
+
+2. In the auto-building workflow you have to trigger all the builder repositories (as it is described on the page [How CI works][this-wiki-how-ci-works]).
 
 ## Local stage
 
@@ -240,10 +255,13 @@ To be able to trigger the build rules on Docker Hub, there should be a webhook d
 
 The value of the webhook (`Trigger Url`) should be defined as the GitHub Actions secret `DockerHubWebhookBuildRelease`, because it is used under this name by the workflow `dockerhub-autobuild.yml`, which triggers the auto-building on Docker Hub.
 
+If you use multiple builder repositories, then name the additional secrets like `DockerHubWebhookBuildRelease_1`, `DockerHubWebhookBuildRelease_2` and so on.
+
 ***
 
 [this-wiki-concepts-of-building]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-building
 [this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
+[this-wiki-how-ci-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-CI-works
 [this-wiki-utility-util-readme]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Utility-util-readme
 
 [this-wiki-image-dockerhub-stage-build-configurations]: images/dockerhub-stage-01.png

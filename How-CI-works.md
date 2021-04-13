@@ -1,6 +1,6 @@
 # How CI works
 
-Updated: 2020-12-29
+Updated: 2021-04-13
 
 - [How CI works](#how-ci-works)
   - [Introduction](#introduction)
@@ -66,18 +66,31 @@ Actually, only the workflow `dockerhub-autobuild.yml` is purely for CI. The othe
 
 This GitHub Actions workflow is the only code, which is specific to CI.
 
-The workflow is very simple. It only triggers the image building on the [Docker Hub stage][this-wiki-building-stages] by calling the webhook.
+The workflow is very simple. It only triggers the image building on the [Docker Hub stage][this-wiki-building-stages] by calling the webhook in the builder repository.
 
-The workflow itself can be currently triggered the following two ways:
+The workflow itself can be triggered by any event supported by the [GitHub Actions][github-doc-github-actions] infrastructure.
 
-- **Periodically** by the GitHub Actions scheduler, e.g. "every Sunday at 2:15 AM"
-- **Ad-hoc** by publishing a new release on GitHub
-
-Of course, the workflow can be always modified to use any of the events provided by the [GitHub Actions][github-doc-github-actions] infrastructure.
+For example, **periodically** by the GitHub Actions scheduler (e.g. "every Sunday at 2:15 AM") or **ad-hoc** by publishing a new release on GitHub.
 
 This workflow uses the following [GitHub Actions secrets][github-doc-github-actions-secrets]:
 
 - [DockerHubWebhookBuildRelease][this-wiki-building-stages]
+
+If you use multiple builder repositories, then you have to trigger the auto-building in all these repositories. By extending the workflow use the naming pattern described on the page [Building stages][this-wiki-building-stages].
+
+For example:
+
+```yaml
+### excerpt
+- name: Call webhook
+  shell: bash
+  run: |
+    echo "Call webhook"
+    curl -X POST -s -o /dev/null --write-out "%{http_code}" ${{ secrets.DockerHubWebhookBuildRelease }}
+    if [ -n "${{ secrets.DockerHubWebhookBuildRelease_1 }}" ] ; then 
+      curl -X POST -s -o /dev/null --write-out "%{http_code}" ${{ secrets.DockerHubWebhookBuildRelease_1 }}
+    fi
+```
 
 ### Workflow `dockerhub-post-push.yml`
 
