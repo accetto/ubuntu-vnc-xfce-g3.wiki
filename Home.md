@@ -1,6 +1,6 @@
 # Headless Ubuntu/Xfce containers with VNC/noVNC (Generation 3)
 
-Updated: 2020-12-31
+Updated: 2021-05-25
 
 ## accetto/ubuntu-vnc-xfce-g3
 
@@ -13,6 +13,8 @@ This Wiki contains supplementary documentation for the GitHub repository [accett
 This is the **third generation** (G3) of my headless images. The general description of changes and features is in the main [README][this-readme].
 
 The information provided here is more technical and it is intended for developers and image builders.
+
+If you are looking for more information about the concepts of **features** or **version stickers**, then check the page [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles].
 
 ***
 
