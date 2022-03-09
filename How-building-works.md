@@ -1,6 +1,6 @@
 # How building works
 
-Updated: 2021-03-26
+Updated: 2022-03-09
 
 - [How building works](#how-building-works)
   - [Introduction](#introduction)
@@ -47,17 +47,15 @@ The pipeline file structure looks like this:
 
 - `docker/`
   - `hooks/`
-    - `pre_build`
     - `build`
-    - `push`
-    - `post_push`
     - `env.rc`
-    - `util.rc`
+    - `post_push`
+    - `pre_build`
+    - `push`
     - `release_of.sh`
+    - `util.rc`
   - `Dockerfile`
   - `Dockerfile.xfce`
-  - `Dockerfile.xfce.chromium`
-  - `Dockerfile.xfce.firefox`
 
 It should be noted, that some of the hook scripts use or even require some specific environment variables to be set.
 
