@@ -1,6 +1,6 @@
 # Project goals and requirements
 
-Updated: 2020-12-29
+Updated: 2022-09-05
 
 - [Project goals and requirements](#project-goals-and-requirements)
   - [Project goals](#project-goals)
@@ -9,7 +9,7 @@ Updated: 2020-12-29
     - [Up-to-date metadata](#up-to-date-metadata)
     - [Fewer Dockerfiles and dependencies](#fewer-dockerfiles-and-dependencies)
     - [Separated and more flexible readme files](#separated-and-more-flexible-readme-files)
-    - [Separated building and readme publishing](#separated-building-and-readme-publishing)
+    - [Separated building od images and publishing of readme files](#separated-building-od-images-and-publishing-of-readme-files)
   - [Building pipeline requirements](#building-pipeline-requirements)
     - [Common building pipeline](#common-building-pipeline)
     - [Supporting automated building](#supporting-automated-building)
@@ -18,80 +18,82 @@ Updated: 2020-12-29
 
 ## Project goals
 
-The main project goal is to create a small automated engine for building sets of configurable Docker images and for publishing them on Docker Hub.
+The main project goal is to create a small automated engine for
+- building sets of configurable Docker images
+- publishing them to Docker Hub
 
 ## Project requirements
 
 ### Efficient re-building and re-publishing
 
-Images should be re-built and re-published only if something essential has changed.
+- Images should be re-built and re-published only if something essential has changed.
 
-It should be possible to enforce image re-building and re-publishing.
+- It should be possible to enforce or disable the re-building and re-publishing.
 
-New releases of explicitly installed products should be auto-detected.
+- New releases of the essential parts of the images should be auto-detected.
 
 ### Up-to-date metadata
 
-Embedded image metadata (labels) should be up-to-date.
+- Embedded image metadata (labels) should be up-to-date.
 
-Up-to-date metadata should be also available independently from images.
+- Up-to-date metadata should be also available outside the images.
 
 ### Fewer Dockerfiles and dependencies
 
-Image sets should be built from fewer, but more flexible Dockerfiles.
+- Sets of images should be built from fewer, but more flexible Dockerfiles.
 
-Images should be less dependent on each other.
+- Dockerfiles and the images should be less dependent on each other.
 
 ### Separated and more flexible readme files
 
-Readme files for GitHub and Docker Hub should be separated.
+- Readme files for the **GitHub** and **Docker Hub** repositories should be separated.
 
-Readme files for GitHub should be more static and always up-to-date. They should not require any processing before displaying them.
+- Readme files for the **GitHub** repository should be more static and always up-to-date. They should not require any processing before displaying them.
 
-Readme files for Docker Hub could be dynamic and they could require processing before publishing.
+- Readme files for the **Docker Hub**  repository can be more dynamic and they can require some processing before publishing.
 
-Readme file templates should be supported.
+- Readme file templates should be supported.
 
-Readme file composition should be supported.
+- Readme file composition should be supported.
 
-### Separated building and readme publishing
+### Separated building od images and publishing of readme files
 
-Publishing of readme files should be separated from image building.
+- Publishing of readme files should be separated from the building of images.
 
-It should be possible to update readme files with up-to-date metadata before publishing them on Docker Hub.
+- It should be possible to update the readme files with the up-to-date metadata before publishing them to the **Docker Hub**.
 
-It should be possible to re-publish readme files without re-building the images.
+- It should be possible to re-publish the readme files without re-building the images.
 
-Automatic readme publishing, which is part of image building on Docker Hub, should still be supported.
+- The automatic readme publishing, which is a part of the image building on the **Docker Hub**, should still be supported.
 
-Readme file should not be automatically re-published if the image has not been also re-published.
+- Readme files should not be automatically re-published if the images have not been also re-published.
 
-It should be possible to enforce the readme file re-publishing during auto-building on Docker Hub, even if the image will not be actually re-published.
+- It should be possible to enforce the re-publishing of the readme file during the auto-building on the **Docker Hub**, even if the built image will not be eventually re-published.
 
 ## Building pipeline requirements
 
 ### Common building pipeline
 
-The same building code should be used for building images locally and on Docker Hub.
+- The same building code should be used for building images locally and on the **Docker Hub**.
 
-By building locally it should be possible to execute the complete building pipeline or only part of it.
+- By building locally, it should be possible to execute the complete building pipeline or only a part of it.
 
-It should be possible to test and debug the complete building pipeline locally.
+- It should be possible to test and to debug the complete building pipeline locally.
 
 ### Supporting automated building
 
-Building pipeline should support automated building (CI).
+- Building pipeline should support automated building (CI).
 
-Automated building should minimize dependencies on external resources.
+- Automated building should minimize dependencies on external resources.
 
-Automated building should not depend on paid resources.
+- Automated building should not depend on paid resources.
 
 ### Supporting private resources
 
-Using private GitHub and Docker Hub repositories should be supported.
+- Using private **GitHub** and **Docker Hub** repositories should be supported.
 
 ### Building on Linux and Windows
 
-Development, debugging and building on Linux and Windows should be supported.
+- Development, debugging and building on Linux and Windows should be supported.
 
-Only Linux containers should be supported.
+- Only Linux containers should be supported.
