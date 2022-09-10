@@ -1,6 +1,6 @@
 # How to fork this repository
 
-Updated: 2021-03-26
+Updated: 2022-09-10
 
 - [How to fork this repository](#how-to-fork-this-repository)
   - [Introduction](#introduction)
@@ -15,27 +15,27 @@ Updated: 2021-03-26
 
 ## Introduction
 
-This page describes what is needed to be created and configured after forking or cloning this GitHub repository.
+This page describes what you need to create and configure after forking or cloning this **GitHub** repository, if you want to use the same building process.
 
 Before reading this page it can be helpful to read the pages [Concepts of building][this-wiki-concepts-of-building], [Building stages][this-wiki-building-stages], [How building works][this-wiki-how-building-works] and [How CI works][this-wiki-how-ci-works] first.
 
-This GitHub repository is the main part of a small automated engine for building sets of configurable Docker images and for publishing them on Docker Hub.
+This **GitHub** repository is the main part of a small automated engine for building sets of configurable Docker images that are published on the **Docker Hub**.
 
 ### Engine parts
 
 The complete engine consist of the following parts:
 
-1. One main GitHub repository containing all the resources except the selected Docker image metadata
-2. One main Docker Hub repository used as the **builder repository** fo building the images
-3. One or more Docker Hub repositories used as the **deployment repositories** for publishing the images
-4. One GitHub Gist belonging to the **builder repository**
-5. One GitHub Gist belonging to all the **deployment repositories**
+1. One main **GitHub** repository containing all the resources except the selected Docker image metadata
+2. One main **Docker Hub** repository used as a **builder repository** fo building the images
+3. One or more **Docker Hub** repositories used as **deployment repositories** for publishing the images
+4. One **GitHub Gist** belonging to the **builder repository**
+5. One **GitHub Gist** belonging to all the **deployment repositories**
 
 ## GitHub repository
 
-The main GitHub repository (actually this repository [accetto/ubuntu-vnc-xfce-g3][this-github]) is created by forking or cloning it from GitHub the usual way.
+The main **GitHub** repository (actually this repository [accetto/ubuntu-vnc-xfce-g3][this-github]) is created by forking or cloning it from the **GitHub** the usual way.
 
-The repository contains all necessary resources for building the Docker images except the selected image metadata, that are stored externally by intention.
+The repository contains all necessary resources for building the Docker images except the selected image metadata, that are stored externally in the **GitHub Gists**.
 
 You can keep this repository private or public.
 
@@ -57,14 +57,14 @@ DOCKER_REPO=${DOCKER_REPO:-${_owner}/dev-ubuntu-vnc-xfce-g3}
 
 It should be noticed, that the images built on the local stage also get the name of the builder repository.
 
-If you have renamed the main GitHub repository after cloning it, then you have to adjust the name and maybe also the branch of the GitHub repository containing the CI workflows. In the original code it is the repository `ubuntu-vnc-xfce-g3` and the `master` branch:
+If you have renamed the main **GitHub** repository after cloning it, then you have to adjust the name and maybe also the branch of the **GitHub** repository which contains the CI workflows. In the original code it is the repository `ubuntu-vnc-xfce-g3` and the `master` branch:
 
 ```bash
 POST_PUSH_WORKFLOW_REPO=${POST_PUSH_WORKFLOW_REPO:-"ubuntu-vnc-xfce-g3"}
 POST_PUSH_WORKFLOW_BRANCH=${POST_PUSH_WORKFLOW_BRANCH:-"master"}
 ```
 
-The last thing you have to adjust are the names of the deployment repositories. Modify the code lines that look like the following ones from the original code:
+As the last thing you have to adjust the names of the **deployment repositories**. Modify the code lines that look like the following ones:
 
 ```bash
 _deploy_repo="${_owner}/ubuntu-vnc-xfce-g3"
@@ -74,15 +74,20 @@ _deploy_repo="${_owner}/ubuntu-vnc-xfce-chromium-g3"
 _deploy_repo="${_owner}/ubuntu-vnc-xfce-firefox-g3"
 ```
 
-After these changes the engine will use your GitHub repository, your Docker Hub builder repository and your CI workflows. It will also publish the images to your Docker Hub deployment repositories.
+After these changes the building engine will use
+- your **GitHub** repository
+- your **Docker Hub** builder repository 
+- your CI workflows. 
 
-*Strictly speaking, you could go also without the builder repository, if you would prefer to build the images only locally and push them into the deployment repositories from the local stage. However, this is not the primary scenario of this project and it will not be described here.*
+It will also publish the images to your **Docker Hub** deployment repositories.
 
-*It is also possible to use the same Docker Hub repository as the builder and deployment repository. This scenario will also not be described here.*
+*Strictly speaking, you could go also without the builder repository, if you would prefer to build the images only locally and push them into the deployment repositories from the **local stage**. However, this is not the primary scenario of this project and it will not be described here.*
+
+*It is also possible to use the same **Docker Hub** repository as the **builder repository** and the **deployment repository**. This scenario will also not be described here.*
 
 ### GitHub repository secrets
 
-After forking or cloning the repository you have to create the following secrets in the repository (section `Settings/Secrets`):
+After forking or cloning my repository you have to create the following **repository secrets** in your **GitHub** repository (section `Settings/Secrets`):
 
 - DockerHubWebhookBuildRelease (webhook)
 - DOCKERHUB_USERNAME
@@ -92,26 +97,26 @@ The detailed description is on the page [Building stages][this-wiki-building-sta
 
 ### GitHub repository personal access tokens
 
-Additionally to the repository secrets described above you need to create also the following secret **personal access tokens** (PTA):
+Additionally to the **repository secrets** described above you need to create also the following secret **personal access tokens** (PTA):
 
 - one PTA with the scope `gist` (for the environment variable [GIST_TOKEN][this-wiki-building-stages])
 - one PTA with the scopes `repo` and `workflow` (for the environment variable [POST_PUSH_WORKFLOW_TOKEN][this-wiki-building-stages])
 
-The actual names of these tokens is not important. Only their values need to be stored into the related environment variables.
+The actual names of these tokens are not important. Only their values need to be stored into the related environment variables.
 
 The detailed description is on the page [Building stages][this-wiki-building-stages].
 
-It should be understood, that the personal access tokens (PTA) are created not *per repository*, but *per GitHub account*. These tokens could have access to all GitHub Gists, workflow and repositories of the same GitHub account (owner). Therefore they should be handled as secrets.
+It should be understood, that the **personal access tokens** (PTA) are created not *per repository*, but *per GitHub account*. These tokens could have access to all **GitHub Gists**, workflow and repositories of the same **GitHub** account (owner). Therefore they should be handled as secrets.
 
-The personal access tokens should be created in the section `Settings/Developer settings/Personal access tokens`.
+The personal access tokens should be created in the **GitHub** section `Settings/Developer settings/Personal access tokens`.
 
 ## Docker Hub builder repository
 
-The main Docker Hub repository plays the role of [builder repository][this-wiki-concepts-of-building] (currently [accetto/dev-ubuntu-vnc-xfce-g3][accetto-docker-dev-ubuntu-vnc-xfce-g3]).
+The main **Docker Hub** repository plays the role of the [builder repository][this-wiki-concepts-of-building] (currently [accetto/dev-ubuntu-vnc-xfce-g3][accetto-docker-dev-ubuntu-vnc-xfce-g3]).
 
-It is used for building all the images that are then published to their own [deployment repositories][this-wiki-concepts-of-building].
+It is used for building all the images that are then published to their own separate [deployment repositories][this-wiki-concepts-of-building].
 
-You have to create this repository on Docker Hub the usual way and you have to connect it to the main GitHub repository described above.
+You have to create the **builder repository** on the **Docker Hub** the usual way. Then you have to connect it to your main **GitHub** repository described above.
 
 After entering the edit mode by clicking the button `Configure Automated Builds` on the `Builds` tab you have to create the following objects:
 
@@ -121,55 +126,60 @@ After entering the edit mode by clicking the button `Configure Automated Builds`
 
 The detailed description is on the page [Building stages][this-wiki-building-stages].
 
-You can keep this repository private or public. However, the repository is intended only for building and development, not for public use.
+You can keep the **builder repository** private or public. However, the repository is intended only for building and development, not for public use.
 
-You don't need to create any secrets or personal access tokens (PTA) in this repository.
+You don't need to create any secrets or personal access tokens (PTA) in the **builder repository**.
 
-However, after creating the GitHub Gists (see bellow), you will need to come back and store the GitHub Gist ID values into the related environment variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages].
+However, after creating the **GitHub Gists** (see bellow), you will need to come back and store the **GitHub Gist** `ID` values into the related environment variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages].
 
 ## Docker Hub deployment repositories
 
-You have to create one or more [deployment repositories][this-wiki-concepts-of-building], where the images will be published.
+You have to create one or more **Docker Hub** [deployment repositories][this-wiki-concepts-of-building], where the images will be published.
 
-*Strictly speaking, you could use the same repository for building and deployment, but you would need to do some adjustments in the hook source file `env.rc`. You would also need to care about avoiding possible conflicts by naming the images and tags.*
+*Strictly speaking, you could use the same repository for building and deployment, but you would need to do some adjustments in the hook source file `env.rc`. You would also need to care about avoiding conflicts by naming the images and tags.*
 
-For example, the current project uses the following deployment repositories:
+For example, the current project uses the following **deployment repositories**:
 
 - for the base images ([accetto/ubuntu-vnc-xfce-g3][accetto-docker-ubuntu-vnc-xfce-g3])
 - for the images with Chromium Browser ([accetto/ubuntu-vnc-xfce-chromium-g3][accetto-docker-ubuntu-vnc-xfce-chromium-g3])
 - for the images with Firefox Browser ([accetto/ubuntu-vnc-xfce-firefox-g3][accetto-docker-ubuntu-vnc-xfce-firefox-g3])
 
-After creating the deployment repositories the usual way you don't need to do anything else. No further configuration is needed.
+After creating the **deployment repositories** the usual way you don't need to do anything else. No further configuration is needed.
 
-The deployment repositories do not need to be connected to the main GitHub repository and they can be kept public or private.
+The **deployment repositories** do not need to be connected to the main **GitHub** repository and they can be kept public or private.
 
-You don't need to create any secrets or personal access tokens (PTA) in deployment repositories.
+You don't need to create any secrets or personal access tokens (PTA) in the **deployment repositories**.
 
 ## GitHub Gists
 
-The last thing you have to do, is to create two GitHub Gists.
+The last thing you have to do is to create two **GitHub Gists**.
 
-One GitHub Gist will belong to the **builder repository** and the other one to the **deployment repositories**.
+One **GitHub Gist** will belong to the **builder repository** and the other one to the **deployment repositories**.
 
-It makes no difference which one will become which. The actual assignment is done by storing their ID values into the related variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages] in the **builder repository** (see above). For building on the [local stage][this-wiki-building-stages] they are also stored in the very same environment variables.
+It makes no difference in which order they are creaed or how they are named. The actual assignment is done by storing their `ID` values into the related variables [GIST_ID][this-wiki-building-stages] and [DEPLOY_GIST_ID][this-wiki-building-stages] in the **builder repository** (see above). 
 
-The GitHub Gist ID value can be extracted from its URL.
+The same environment variable names are used also on the [local stage][this-wiki-building-stages] if building locally.
 
-However, to make the GitHub Gist assignments more obvious, I recommend to create the first file in each GitHub Gist manually and use for it some name, which will keep it always at the top position.
+The **GitHub Gist** `ID` value can be extracted from its URL.
 
-For example, in the current project it looks like this:
+However, to make the **GitHub Gist** assignments more obvious, I recommend to create the first file in each **GitHub Gist** manually and use it as a **GitHub Gist**'s name. Choose a name, which will be kept always on top (sorted alphabetically).
+
+For example, in my current project it looks like this:
 
 ![image-github-gists-all][this-wiki-image-github-gists-all]
 
-The GitHub Gists do not really have names, but I've quasi-named them [@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder] and [@@ubuntu-vnc-xfce-g3-deployment][accetto-github-gist-ubuntu-vnc-xfce-g3-deployment].
+The **GitHub Gists** do not really have names, but such a way I've created the following quasi-names for them:
 
-The GitHub Gists require no further configuration and even creating the first file manually is not required. All content will be maintained automatically by the [building pipeline][this-wiki-how-building-works].
+- [@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder] for the **builder repository**
+- [@@ubuntu-vnc-xfce-g3-deployment][accetto-github-gist-ubuntu-vnc-xfce-g3-deployment] for the **deployment repositories**
 
-You can keep both GitHub Gists public or secret.
+The **GitHub Gists** require no further configuration and even creating the first file manually (naming them) is not really required. All content will be maintained automatically by the [building pipeline][this-wiki-how-building-works].
 
-However, be aware that the secret GitHub Gists are not really secret, because you can always access them if you know their ID values. These are used, for example, in badge links in README files.
+You can keep both **GitHub Gists** public or secret.
 
-It should be understood, that the GitHub Gist belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the GitHub Gist belonging to the **builder repository** are taken into consideration.
+However, be aware that the secret **GitHub Gists** are not really secret, because you can always access them if you know their `ID` values. Those values are used, for example, in the badge links in the README files.
+
+It should be understood, that the **GitHub Gist** belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in the decision making if a particular image needs to be refreshed or not. Only the `verbose version sticker` values from the **GitHub Gist** belonging to the **builder repository** are taken into consideration.
 
 ***
 
