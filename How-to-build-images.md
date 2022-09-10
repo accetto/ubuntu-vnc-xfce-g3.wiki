@@ -1,6 +1,6 @@
 # How to build images
 
-Updated: 2021-03-18
+Updated: 2022-09-10
 
 ## TL;DR
 
@@ -33,7 +33,7 @@ Before reading this page it can be helpful to read the pages [Concepts of buildi
 
 You can build the images on Linux or Windows computers. On Windows I would recommend to use the second edition of the *Windows System for Linux* (WSL2), but it is not a requirement. I was not able to test it on Mac, but I suppose it should work too.
 
-I would recommend using [Visual Studio Code][visual-studio-code], but it is not a requirement.
+I would recommend using the [Visual Studio Code][visual-studio-code], but it is not a requirement.
 
 You don't need anything special, only the usual Linux utilities like, for example, `git` or `curl`.
 
@@ -43,13 +43,15 @@ What do you need to prepare or configure depends on the task, you have to do. Yo
 
 The complete environment configuration is described on the page [How to fork this repository][this-wiki-how-to-fork].
 
-However, the typical scenarios described here require only very few adjustments after the repository has been cloned from GitHub.
+However, the typical scenarios described here require only very few adjustments after the repository has been cloned from the **GitHub**.
 
-If you are interested only in local building, you even don't need any Docker Hub repositories or GitHub Gists described on the page [How to fork this repository][this-wiki-how-to-fork]. You can just build the images and push them where you want or don't push them at all.
+If you are only interested  in **building locally**, then you even don't need any **Docker Hub** repositories or **GitHub Gists** that are described on the page [How to fork this repository][this-wiki-how-to-fork].
+
+You can just build the images and push them where you want to. You don't need to push them at all, of course.
 
 ### Preparing local stage
 
-First we have to clone the main GitHub repository [accetto/ubuntu-vnc-xfce-g3][this-github] to our computer:
+First, we have to clone the main **GitHub** repository [accetto/ubuntu-vnc-xfce-g3][this-github] to our computer:
 
 ```shell
 git clone https://github.com/accetto/ubuntu-vnc-xfce-g3.git
@@ -57,17 +59,17 @@ git clone https://github.com/accetto/ubuntu-vnc-xfce-g3.git
 
 Let's also rename the clone to something else, for example `wiki-g3-examples`. It is not really necessary, but it will allow us to distinguish between our local clone and the original repository on GitHub.
 
-The we open a new terminal window and we switch to the root directory of the repository clone:
+Then we open a new terminal window and we switch to the root directory of the repository clone:
 
-```shell
-wiki-g3-examples> 
+```text
+wiki-g3-examples> _
 ```
 
 We will reference this directory as the `workspace` folder. All further examples will assume, that it is our current directory.
 
 By the way, the terms `directory` and `folder` will be used here as synonyms.
 
-Renaming the local repository clone has no consequences, until we would decide to use the CI workflows. In that case, we would need to publish our clone to GitHub and to change the following line in the `env.rc` file:
+Renaming the local repository clone has no consequences, until we would decide to use the **GitHub**'s CI workflows. In that case we would need to publish our clone to the **GitHub** and to change the following line in the `env.rc` file:
 
 ```bash
 # original code
@@ -88,9 +90,9 @@ DOCKER_REPO=${DOCKER_REPO:-${_owner}/wiki-g3-builder}
 
 ```
 
-We actually do not need any builder repository on Docker Hub, if we want to build only locally. However, the images built on the local stage get the names of the **builder repository**, so it is helpful to rename it.
+We actually don't need any builder repository on the **Docker Hub**, if we want to build only locally. However, the images built on the local stage get the names of the **builder repository**, so it's helpful to rename it.
 
-*If you want to build also on Docker Hub, then you have to create and configure the builder repository as it is described on the page [How to fork this repository][this-wiki-how-to-fork].*
+*If you really want to build also on the **Docker Hub**, then you have to create and to configure the **builder repository** on the **Docker Hub** as it is described on the page [How to fork this repository][this-wiki-how-to-fork].*
 
 I will not change the owner's account name in the `env.rc` file, but you should probably do that:
 
@@ -103,7 +105,7 @@ declare _owner="<your-owner-comes-here"
 ```
 
 *Changing the owner's name is not really necessary, if you want to build only locally. However, the
-built images will appear to belong to `accetto`.*
+built images will appear as belonging to `accetto`.*
 
 Some of the scenarios could require also some environment variables or secrets, so it's helpful to prepare a file containing the required values.
 
