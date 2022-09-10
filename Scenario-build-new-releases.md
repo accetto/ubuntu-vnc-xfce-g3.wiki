@@ -1,6 +1,6 @@
 # Build new image releases
 
-Updated: 2020-12-31
+Updated: 2022-09-10
 
 - [Build new image releases](#build-new-image-releases)
   - [Introduction](#introduction)
@@ -9,7 +9,7 @@ Updated: 2020-12-31
 
 ## Introduction
 
-This is a local stage scenario. It is assumed, that you have already prepared the local stage as it is described on the page [How to build images][this-wiki-how-to-build-images].
+This is a **local stage** scenario. It's assumed that you have already prepared the local stage as it is described on the page [How to build images][this-wiki-how-to-build-images].
 
 Our goal is to build a new release of an existing image.
 
@@ -17,7 +17,7 @@ This scenario could be performed after the scenario [Check if image refresh is n
 
 Typically it is necessary to execute the hook script `pre_build` first only in the following cases:
 
-- If you want to check first, if the image needs to be refreshed.
+- If you first want to check, if the image needs to be refreshed.
 
 - If you want, that the new image has the current `version-sticker` label value.
 
@@ -33,19 +33,19 @@ They are actually only two simple scenarios in this case, because building image
 
 ## Quick and simple
 
-In this case we are interested only in building a new local image quickly.
+In this case we are interested only in quick building of a new image locally.
 
-We do not care about the value of the `version-sticker` label. We are also not interested in publishing the image or its README file on Docker Hub.
+We do not care about the value of the `version-sticker` label. We are also not interested in the publishing the image or its README file on the **Docker Hub**.
 
-Building the image is really simple. We don't need to do any additional configuration and we also don't need to execute the `pre_build` hook script first.
+Building the image in this case is really simple. We don't need to do any additional configuration and we also don't need to execute the `pre_build` hook script first.
 
-We can go with the hook script `build` straight away. We will assume that the builder's cache has already been refreshed, so we will not use the additional argument `--no-cache`:
+We can execute the hook script `build` straight away. We will assume that the builder's cache has already been refreshed, so we will not use the additional argument `--no-cache`:
 
 ```shell
 wiki-g3-examples> ./docker/hooks/build dev latest-firefox
 ```
 
-That's all, we've got our new image `accetto/wiki-g3-builder:latest-firefox`.
+That's all. We've got our new image `accetto/wiki-g3-examples-builder:latest-firefox`.
 
 Why this name? It is explained on the page [Check if image refresh is needed][this-wiki-scenario-check-refresh-need].
 
@@ -58,7 +58,7 @@ Current timestamp: 2020-12-31T13:05:03Z
 Let's check, if this value is indeed stored in the label `created` of the image:
 
 ```shell
-wiki-g3-examples> docker inspect accetto/wiki-g3-builder:latest-firefox
+wiki-g3-examples> docker inspect accetto/wiki-g3-examples-builder:latest-firefox
 ```
 
 Scroll down to the `Labels` part of the output:
@@ -86,7 +86,7 @@ On the other hand, the value of the `version-sticker` label is currently `null`.
 
 ## Current version-sticker labels
 
-This scenario is almost identical to the previous one, with the difference, that we want the current `version-sticker` label value.
+This scenario is almost identical to the previous one, with the difference that we want to persist the correct current `version-sticker` label value.
 
 We can get it by executing the hoot script `pre_build` first. It will generate the necessary helper files as it is described on the page [Check if image refresh is needed][this-wiki-scenario-check-refresh-need].
 
@@ -111,7 +111,7 @@ Let's skip the repetition and inspect the `Labels` of the new image:
 }
 ```
 
-We can see, that the `version-sticker` label really contains the value `ubuntu20.04.1-firefox84.0`, which is the current one at the time of writing this text.
+We can see, that the `version-sticker` label really contains the value `ubuntu20.04.1-firefox84.0`, which is the correct current value at the time of writing this text.
 
 ***
 

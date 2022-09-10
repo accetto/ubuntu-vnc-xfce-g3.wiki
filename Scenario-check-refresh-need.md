@@ -1,6 +1,6 @@
 # Check if image refresh is needed
 
-Updated: 2021-03-08
+Updated: 2022-09-10
 
 - [Check if image refresh is needed](#check-if-image-refresh-is-needed)
   - [Introduction](#introduction)
@@ -9,25 +9,25 @@ Updated: 2021-03-08
 
 ## Introduction
 
-This is a local stage scenario. It is assumed, that you have already prepared the local stage as it is described on the page [How to build images][this-wiki-how-to-build-images].
+This is a **local stage** scenario. It's assumed that you have already prepared the local stage as it is described on the page [How to build images][this-wiki-how-to-build-images].
 
 In this scenario we are interested only if a particular image needs to be refreshed.
 
 They are two approaches to this question.
 
-We can generate the up-to-date **verbose version sticker** value and compare it *per human* with the value currently published on Docker Hub. We will call this way [Decision by human](#decision-by-human).
+We can generate the up-to-date **verbose version sticker** value and compare it *per human* with the value currently published on the **Docker Hub**. We will call this way [Decision by human](#decision-by-human).
 
-The other approach is to do the comparison *per machine*. The only difference is, that *the machine* will need to use the values from the GitHub Gist belonging to the builder repository. We will call this scenario [Decision by machine](#decision-by-machine).
+The other approach is to do the comparison *per machine*. The only difference is, that *the machine* will need to use the values from the **GitHub Gist** belonging to the **builder repository**. We will call this scenario [Decision by machine](#decision-by-machine).
 
-You will notice, that in these scenarios no permanent images are created. Indeed, only a temporary helper image is needed to answer the question.
+You will notice that in these scenarios no permanent images are created. Indeed, only a temporary helper image is needed to answer the question.
 
 So let's check, if the image with Firefox needs to be refreshed. It would be the image [accetto/ubuntu-vnc-xfce-g3-firefox][accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3].
 
-*It is obvious, that if you will perform these scenario sometimes later, your results will be probably different.*
+*It is obvious, that if you will perform these scenario sometimes later, your actual results will be probably different.*
 
-By building images locally, we are not always interested, if anything has changed since the previous release. We often want to build the image regardless of that.
+By building images locally, we are not always interested if anything has changed since the previous release. We often want to build the image in any case and then we can simply skip building the **helper image**.
 
-However, there is also another reason for executing the `pre_build` hook script. It is then, when we want to build the images with current `version-sticker` labels. Such scenario is described on the page [Build new image releases][this-wiki-scenario-build-new-releases].
+However, there is also another reason for executing the `pre_build` hook script, which builds the **helper image**. It is then, when we want to build our target image with the updated `version-sticker` labels. That scenario is described on the page [Build new image releases][this-wiki-scenario-build-new-releases].
 
 ## Decision by human
 
@@ -35,7 +35,7 @@ In this case we don't need to do any additional configuration.
 
 We can go straight ahead and execute the hook script `pre_build`. It will build a helper image, store the version sticker values into the helper files and remove the helper image.
 
-The first time we want to refresh also the builder's cache, so we will provide the additional argument `--no-cache`:
+The first time we often also want to refresh the Docker builder's cache, so we provide the additional argument `--no-cache`:
 
 ```shell
 wiki-g3-examples> ./docker/hooks/pre_build dev latest-firefox --no-cache
@@ -69,54 +69,54 @@ Firefox 84.0
 Building of new image has not been forced.
 Getting the previous verbose version sticker value from the builder repository gist...
 
-Gist file 'wiki-g3-builder@latest-firefox@version-sticker-verbose.txt' not found.
+Gist file 'wiki-g3-examples-builder@latest-firefox@version-sticker-verbose.txt' not found.
 Comparing verbose version stickers...
 Verbose version sticker has changed, a new image will be built.
 
 Current version sticker: ubuntu20.04.1-firefox84.0
 
 Removing helper image...
-Untagged: accetto/wiki-g3-builder:latest-firefox_helper
+Untagged: accetto/wiki-g3-examples-builder:latest-firefox_helper
 Deleted: sha256:76e565338bd9cc0910ab4330e6e1a799b837d367a39e3a18c8874be5476e1840
 ```
 
 We are interested only in the first part of the output, because that is the actual up-to-date value of the **verbose version sticker**.
 
-Next we will go to the image [accetto/ubuntu-vnc-xfce-g3-firefox][accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3] published on Docker Hub and we will click the **version sticker badge** by the tag [latest][accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3-sticker-latest]. The page containing its **verbose version sticker** will be displayed and we can compare both contents.
+Next we will go to the image [accetto/ubuntu-vnc-xfce-g3-firefox][accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3] published on the **Docker Hub** and we will click the **version sticker badge** by the tag [latest][accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3-sticker-latest]. The page containing its **verbose version sticker** will be displayed and we can compare both contents.
 
-*At the time of writing, the values are the same. However, if you will perform this scenario later, there will be probably differences.*
+*At the time of writing, the values are the same. However, if you will perform this scenario later, there will be probably some differences.*
 
-You can spot the sentence `Verbose version sticker has changed, a new image will be built.`, which has no real meaning in this case. We haven't prepared the environment, so the hook script could not access the GitHub Gist belonging to the builder repository even if it would exist.
+You can spot the sentence `Verbose version sticker has changed, a new image will be built.`, which has no real meaning in this case. We haven't prepared the environment, so the hook script could not access the **GitHub Gist** belonging to the builder repository even if it would exist.
 
 Therefore the helper file `scrap-version_sticker-verbose_previous.tmp`, which has been created in the folder `./docker/`, is empty.
 
 The other two helper files, `scrap-version_sticker_current.tmp` and `scrap-version_sticker-verbose_current.tmp`, contain the correct up-to-date values. They would be used by other hook scripts.
 
-You can also see from the output log, that the helper image has been named `accetto/wiki-g3-builder:latest-firefox_helper`.
+You can also see from the output log, that the helper image has been named `accetto/wiki-g3-examples-builder:latest-firefox_helper`.
 
 Why this name? These are the reasons:
 
-- I haven't changed the owner's account name in the hook source file `env.rc`, so the original value `accetto` is used.
+- I have not changed the owner's account name in the hook source file `env.rc`, so the original value `accetto` is used.
   
-- I've renamed the builder repository in the hook source file `env.rc` to `wiki-g3-builder`
+- I've renamed the builder repository in the hook source file `env.rc` to `wiki-g3-examples-builder`
 
 - I've provided the input arguments `dev` and `latest-firefox` to the hook script `pre_build` and according to the code in the file `env.rc`, the resulted image tag name is `latest-firefox`.
 
 - According to the code in the file `env.rc`, the helper image name gets the suffix `_helper`.
 
-The same naming rules are followed in all cases. However, the helper image name suffix is specific only to the `pre_build` hook script.
+The same naming rules are followed in all cases. However, the **helper image** name suffix is specific to the `pre_build` hook script.
 
 ## Decision by machine
 
-This is actually the case of simulating the building on Docker Hub stage locally.
+This is actually the case of simulating the building, that would normally take place on the **Docker Hub**, on the **local stage**.
 
-The decision making is very similar to the one described above, only the **previous verbose version sticker value** is got from the GitHub Gist belonging to the **builder repository**.
+The decision making is very similar to the previous case, only the **previous verbose version sticker value** is got from the **GitHub Gist** belonging to the **builder repository**.
 
-Because of that, it is required, that the GitHub Gist exists and that the previous verbose version sticker value has been already published on it.
+Because of that, it is required that the **GitHub Gist** exists and that the **previous verbose version sticker** value has already been published on it.
 
-We would also need to prepare the environment, so *the machine* can access the GitHub Gist. That part is not hard. We only need to set the environment variable [GIST_ID][this-wiki-building-stages]. We can do it directly in the terminal window or we can source the file `secrets.rc`, which we had previously prepared.
+We also need to prepare the environment, so the *local machine* can access the **GitHub Gist**. That part is not hard. We only need to set the environment variable [GIST_ID][this-wiki-building-stages]. We can do it directly in the terminal window or we can source the file `secrets.rc`, which we had prepared previously.
 
-Here are both ways of doing it:
+Here are the examples of both ways:
 
 ```shell
 # setting it directly
@@ -126,11 +126,11 @@ wiki-g3-examples> export GIST_ID=<your-value-comes-here>
 wiki-g3-examples> source ./docker/hooks/secrets.rc
 ```
 
-However, at this moment I want to spare some time and I will not create the GitHub Gist for the sample builder repository `wiki-g3-builder` yet.
+However, at this moment I want to spare some time and I will not create the **GitHub Gist** for the sample **builder repository** `wiki-g3-examples-builder` yet.
 
-I'll use the GitHub Gist [accetto/@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder], which belongs to my current builder repository [accetto/dev-ubuntu-vnc-xfce-g3][accetto-docker-dev-ubuntu-vnc-xfce-g3]. The output will be very similar to the one for the sample repository `wiki-g3-builder`.
+I'll use the **GitHub Gist** [accetto/@@ubuntu-vnc-xfce-g3-builder][accetto-github-gist-ubuntu-vnc-xfce-g3-builder], which belongs to my current builder repository [accetto/dev-ubuntu-vnc-xfce-g3][accetto-docker-dev-ubuntu-vnc-xfce-g3]. The output will be very similar to the one for the sample repository `wiki-g3-examples-builder`.
 
-The course of action is almost the same as described before.
+The course of action is almost the same as it has been described above.
 
   We will execute the hook script `pre_build` with the same two arguments as previously. This time we will assume, that the builder's cache has been already refreshed, so we will not use the additional `--no-cache` argument.
   

@@ -1,6 +1,6 @@
 # How building works
 
-Updated: 2022-03-09
+Updated: 2022-09-10
 
 - [How building works](#how-building-works)
   - [Introduction](#introduction)
@@ -19,27 +19,37 @@ Updated: 2022-03-09
 
 ## Introduction
 
-This page describes the actual implementation of the building pipeline.
+This page describes the actual implementation of the **building pipeline**.
 
 Before reading this page it can be helpful to read the pages [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles], [Concepts of building][this-wiki-concepts-of-building], [Concepts of README files][this-wiki-concepts-of-readme-files] and [Building stages][this-wiki-building-stages] first.
 
-The **building pipeline** used is actually the standard Docker Hub pipeline as it is described on the page [Advanced automated builds][docker-doc-autobuild-advanced]. The advantage of this is, that the same scripts can be used for building on Docker Hub and also locally.
+The **building pipeline** actually follows the standard **Docker Hub** pipeline as it is described on the page [Advanced automated builds][docker-doc-autobuild-advanced]. The advantage of this is, that the same scripts can be used for building on the **Docker Hub** and also locally.
 
 By building locally you can choose to follow the complete pipeline as on Docker Hub or to execute only part of it to build faster.
 
-You can also choose to push the images, you have built locally, into the repositories on Docker Hub or you can skip it.
+You can also choose to push the locally built images into the **deployment repositories** on the **Docker Hub** or you can skip it.
 
-The same is true for publishing readme files to Docker Hub. You can do it from your local computer or you leave it out.
+The same is true for publishing the README files to the **Docker Hub**. You can do it from your local computer or you can leave it out.
 
-There is also the utility [util-readme.sh][this-wiki-utility-util-readme], which allows reviewing and publishing of README files to Docker Hub from the local computer.
+There is also the utility [util-readme.sh][this-wiki-utility-util-readme], which allows to review and to publish the README files to the **Docker Hub** from the local computer.
 
 ## Building pipeline
 
-The complete building pipeline consists of several **hook scripts**, **source files** and **helper scripts**, that are all stored in the folder `docker/hooks`. Also the **Dockerfiles**, that are stored in the folder `docker`, are part of the pipeline. The `docker` folder itself is then the **building context**.
+The complete building pipeline consists of
+
+- hook scripts
+- source files
+- helper scripts
+
+They are all stored in the folder `docker/hooks`.
+
+Also the **Dockerfiles** stored in the `docker` folder are part of the pipeline.
+
+The `docker` folder itself is also the correct **building context**.
 
 The **hook scripts** override the default handlers of the [standard Docker Hub pipeline][docker-doc-autobuild-advanced].
 
-The **source files** are helper files, that contain additional source code, which is sourced by all hook scripts.
+The **source files** are helper files that contain additional source code, that is sourced by all hook scripts.
 
 The **helper scripts** are used as external utilities.
 
@@ -57,13 +67,18 @@ The pipeline file structure looks like this:
   - `Dockerfile`
   - `Dockerfile.xfce`
 
-It should be noted, that some of the hook scripts use or even require some specific environment variables to be set.
+It should be noted that some of the hook scripts use, or even require, some specific environment variables to be set.
 
 ### Hook script arguments
 
-The building pipeline can be executed by the auto-builder on Docker Hub or manually by the developer on local computer.
+The building pipeline can be executed by the **auto-builder** on the **Docker Hub** or **manually** by the developer on the **local computer**.
 
-All hook scripts require two inputs arguments `branch` and `blend`, that are explained on the page [Concepts of building][this-wiki-concepts-of-building] (section **Other building concepts**).
+All hook scripts require the following two inputs arguments
+
+- `branch`
+- `blend`
+
+These are explained on the page [Concepts of building][this-wiki-concepts-of-building] (section **Other building concepts**).
 
 The hook scripts `pre_build` and `build` can take also additional optional arguments of the standard `docker build` command (e.g `--no-cache`):
 
@@ -71,7 +86,7 @@ The hook scripts `pre_build` and `build` can take also additional optional argum
 <hook-script> <branch> <blend> [[--no-cache] [<other-options>]]
 ```
 
-Additionally to the input arguments, also some environment variables play a role in the building process. These are described on the page [Building stages][this-wiki-building-stages].
+Additionally to the input arguments, also some environment variables play a role in the building process. Those are described on the page [Building stages][this-wiki-building-stages].
 
 ## Source files
 
@@ -81,11 +96,11 @@ The source files contain additional source code, that is sourced by all hook scr
 
 This file prepares the building environment and is conceptually close to a *configuration file*.
 
-This is the only file you have to adjust after forking or cloning the repository as it is described on the page [How to fork this repository][this-wiki-how-to-fork].
+This is the only file you have to adjust after forking or cloning the repository. It is described on the page [How to fork this repository][this-wiki-how-to-fork].
 
-The code processes the input arguments `branch` and `blend` and sets all variables, that are necessary for building an image.
+The pipeline code processes the input arguments `branch` and `blend` and sets all variables, that are necessary for building an image.
 
-The best description is probably an example of possible source code:
+The best description is probably an example of a possible source code:
 
 ```bash
 case "${_branch}" in
@@ -161,11 +176,11 @@ If building locally, the arguments are provided on command line:
 ./docker/hooks/build dev vnc
 ```
 
-If building on Docker Hub, the arguments are provided by the builder rules (see [Building stages][this-wiki-building-stages]).
+If building on the **Docker Hub**, the arguments are provided by the **builder rules** (see [Building stages][this-wiki-building-stages]).
 
 The values are taken from the following rule fields:
 
-| Script argument | Rule field |
+| Script argument | Docker Hub rule field |
 | --------------- | ---------- |
 | branch          | Source     |
 | blend           | Docker Tag |
@@ -174,7 +189,7 @@ The values are taken from the following rule fields:
 
 This file contains some utility procedures and is also sourced by all `hook scripts`.
 
-Some of the procedures are:
+Some of the important procedures are:
 
 - `get_gist_file()`
 - `update_gist()`
@@ -190,91 +205,93 @@ This helper script returns the current release versions of the products, that ar
 
 ## Hook scripts
 
-Hook scripts override the default handlers of the standard Docker Hub building pipeline, as it is described on the page [Advanced automated builds][docker-doc-autobuild-advanced].
+Hook scripts override the default handlers of the standard **Docker Hub** building pipeline, as it is described on the page [Advanced automated builds][docker-doc-autobuild-advanced].
 
 Reading the page [Concepts of building][this-wiki-concepts-of-building] will help by understanding the following part of description.
 
 ### Hook script `pre_build`
 
-This script overrides the default `pre_build` handler on Docker Hub.
+This script overrides the default `pre_build` handler on the **Docker Hub**.
 
-It builds the first **helper image**, gets the current `verbose version sticker` value and stores it into a helper file.
+It builds the first **helper image**, gets the current **verbose version sticker** value and stores it into the helper file `scrap-version_sticker-verbose_current.tmp`.
 
-Then it gets the `verbose version sticker` value of the previous image release from the GitHub Gist belonging to the `builder repository` and also stores it into a helper file.
+Then it gets the **verbose version sticker** value of the previous image release from the **GitHub Gist** belonging to the **builder repository** and stores it into the helper file `scrap-version_sticker-verbose_previous.tmp`.
 
-The contents of the both helper files are then compared and if they are the same, then an another helper file with the meaning of `demand building stop` is created.
+The contents of the both helper files are then compared and if they are the same, then an another helper file named `scrap-demand-stop-building` is created. The file is empty, but its sheer presence has the meaning of **demand building stop**.
 
-The comparison can be overridden and the image re-building can be forced by setting the environment variable `FORCE_BUILDING=1`. The opposite effect has the environment variable `PROHIBIT_BUILDING`.
+The comparison itself can be overridden and the image re-building can be forced by setting the environment variable `FORCE_BUILDING=1`.
 
-If building process should continue, then the `short version sticker` value is generated using the helper image and it is also stored into a helper file.
+The environment variable `PROHIBIT_BUILDING=1` has the opposite effect.
 
-After that the helper image is not needed any more and it is removed.
+If the building process should continue, then the **short version sticker** value is generated using the **helper image**. It is stored into the helper file `scrap-version_sticker_current.tmp`.
 
-From this description is clear, that executing the hook script `pre_build` by building locally is not strictly necessary.
+After that the **helper image** is not needed any more and it is removed.
 
-It is required only if the up-to-date **version sticker** values are needed. This is usually the case only if the complete Docker Hub pipeline needs to be executed locally.
+It is clear, that executing the `pre_build` hook script is not strictly necessary if building locally.
 
-As it can be seen from the actual source code, this script can process also additional arguments (notice the part `docker build $@`). Probably the most usual case is to refresh the builder cache:
+It is required only if the up-to-date **version sticker** values are needed. This is usually the case only if the complete **Docker Hub** pipeline needs to be executed locally.
+
+As it can be seen from the actual source code, the `pre_build` hook script can process also additional arguments (notice the part `docker build $@`). Probably the most usual case is for refreshing the Docker builder cache:
 
 ```bash
 ./docker/hooks/pre_build dev vnc --no-cache
 ```
 
-This script is actually the only one you have to execute if you only want to check, if refreshing the image is necessary.
+The `pre_build` hook script is actually the only script you have to execute if you only want to check, if the image refresh is necessary.
 
-It should be noticed, that the helper image name has the name and the tag of the `builder repository`. Only its name has an additional suffix (`_helper` by default).
+It should be noticed, that the **helper image** name has the name and the tag of the **builder repository**. Only its name got an additional suffix (`_helper` by default).
 
 ### Hook script `build`
 
-This script overrides the default `build` handler on Docker Hub.
+This script overrides the default `build` handler on the **Docker Hub**.
 
 It builds the **final image** and it also sets its `created` and `version-sticker` labels to the up-to-date values.
 
-The `docker build` command gets a number of arguments, that are partially dependent on feature variables set by the `env.rc` source file.
+The `docker build` command gets a number of arguments that are partially dependent on the feature variables set by the `env.rc` source file.
 
-Before building the image, the script checks, if the helper file with the meaning of `demand building stop` is present. If it is found, the script does not continue and exits gracefully.
+Before building the image, the `build` hook script checks if the **helper file** `scrap-demand-stop-building` with the meaning of **demand building stop** is present. If the file is found, then the script does not continue and it exits gracefully.
 
-This script is actually the only one you have to execute, if you want to build an image locally and you are not interested in the up-to-date values in its labels.
+The `build` hook script is actually the only script you have to execute, if you want to build an image locally and you are not interested in the up-to-date values in its labels.
 
-Similar to the previously described `pre_build` script, this one can also get additional input arguments (e.g. `--no-cache`).
+Similar to the previously described `pre_build` hook script, the `build` hook script can also get additional input arguments (e.g. `--no-cache`).
 
-It should be noticed, that the final image has the name and the tag of the `builder repository`.
+It should be noticed, that the final image has the name and the tag of the **builder repository**.
 
 ### Hook script `push`
 
 This script overrides the default `push` handler on Docker Hub.
 
-It pushes the **final image** into its target `deployment repository` on Docker Hub.
+It pushes the **final image** into its target **deployment repository** on the **Docker Hub**.
 
-The image gets the name and the tag of the `deployment repository`.
+The image gets the name and the tag of the **deployment repository**.
 
-The same final image can be pushed several times into the same `deployment repository`, each time with a different `deployment tag`.
+The same final image can be pushed several times into the same **deployment repository**, each time with a different **deployment tag**.
 
-Before building the image, the script checks, if the helper file with the meaning of `demand building stop` is present. If it is found, the script does not continue and exits gracefully.
+Before building the image, the script checks, if the **helper file** `scrap-demand-stop-building` with the meaning of **demand building stop** is present. If it is found, the script does not continue and it exits gracefully.
 
-By building locally, you do not need to execute this script. Only if you really want to push the image into its `deployment repository` on Docker Hub.
+If building locally, then you don't necessarily need to execute this script. Only if you really want to push the image to its **deployment repository** on the **Docker Hub**.
 
 ### Hook script `post_push`
 
-This script overrides the default `post_push` handler on Docker Hub.
+This script overrides the default `post_push` handler on the **Docker Hub**.
 
-Before doing anything, the script checks, if the helper file with the meaning of `demand building stop` is present. If it is found, then the script does generally nothing and exits gracefully.
+Before doing anything, the script checks, if the **helper file** `scrap-demand-stop-building` with the meaning of **demand building stop** is present. If it is found, then the script does generally nothing and it exits gracefully.
 
-However, this can be partially overridden and the **publishing of readme file** can be forced by setting the related environment variable (`FORCE_README_PUBLISHING=1`).
+However, this can be overridden by setting the related environment variable `FORCE_README_PUBLISHING=1`. It will force the publishing of the readme file.
 
-In normal course the script begins with getting the values of the labels `created` and `version-sticker` (the short version sticker) from the **final image**. The current value of the `verbose version sticker` is got from the helper file created by the `pre_build` hook script.
+In its normal course the `post_push` hook script begins with getting the values of the labels `created` and `version-sticker` (the short version sticker) from the **final image**. The current value of the `verbose version sticker` is got from the helper file created by the `pre_build` hook script.
 
-All three values are then published to the GitHub Gist belonging to the `builder repository`.
+All three values are then published to the **GitHub Gist** belonging to the **builder repository**.
 
-The same three values are then published to the GitHub Gist belonging to the `deployment repository`. This is done for each `deployment tag`.
+The same three values are then published also to the **GitHub Gist** belonging to the **deployment repository**. This is done for each **deployment tag**.
 
-The published data include the JSON endpoints of the badges used in the README file.
+The published data include also the JSON endpoints of the badges used in the README file.
 
-After updating the GitHub Gists, the script triggers the GitHub Actions workflow, which generates the up-to-date README file and publishes it to the `deployment repository` on Docker Hub.
+After updating the **GitHub Gists**, the script triggers the **GitHub Actions** workflow, which generates the up-to-date README file and publishes it to the **deployment repository** on the **Docker Hub**.
 
-By building locally, you do not need to execute this script. Only if you really want to update the GitHub Gists and to publish the up-to-date README to Docker Hub.
+If building locally, you don't necessarily need to execute this script. Only if you really want to update the **GitHub Gists** and to publish the up-to-date README file to the **Docker Hub**.
 
-However, if you only want to publish the up-to-date README file without updating the GitHub Gists, then you can use the utility [util-readme.sh][this-wiki-utility-util-readme]. It allows previewing and publishing of README files from the local computer.
+However, if you only want to publish the up-to-date README file without updating the **GitHub Gists**, then you can also use the utility [util-readme.sh][this-wiki-utility-util-readme]. It allows to preview and to publish the README files to the **Docker Hub** from the local computer.
 
 ***
 

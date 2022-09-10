@@ -79,14 +79,14 @@ POST_PUSH_WORKFLOW_REPO=${POST_PUSH_WORKFLOW_REPO:-"ubuntu-vnc-xfce-g3"}
 POST_PUSH_WORKFLOW_REPO=${POST_PUSH_WORKFLOW_REPO:-"wiki-g3-examples"}
 ```
 
-What we really want to change, is the name of the **builder repository** in the `env.rc` file. Let's use, for example, `wiki-g3-builder`:
+What we really want to change, is the name of the **builder repository** in the `env.rc` file. Let's use, for example, `wiki-g3-examples-builder`:
 
 ```bash
 # original code
 DOCKER_REPO=${DOCKER_REPO:-${_owner}/dev-ubuntu-vnc-xfce-g3}
 
 # new code
-DOCKER_REPO=${DOCKER_REPO:-${_owner}/wiki-g3-builder}
+DOCKER_REPO=${DOCKER_REPO:-${_owner}/wiki-g3-examples-builder}
 
 ```
 
