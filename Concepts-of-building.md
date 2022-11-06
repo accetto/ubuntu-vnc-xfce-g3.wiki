@@ -1,6 +1,10 @@
 # Concepts of building
 
-Updated: 2022-09-05
+Version: G3v2
+
+Updated: 2022-11-04
+
+***
 
 - [Concepts of building](#concepts-of-building)
   - [Introduction](#introduction)
@@ -39,79 +43,79 @@ Building a single image is generally a two step process.
 
 #### Building helper image
 
-In the first step a **helper image** is built. It is used only for getting the current values of the **version stickers**. The concept of the **version stickers** is described on the page [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles].
+In the first step a temporary **helper image** is built. It is used only for getting the current values of the **version stickers**. The concept of the **version stickers** is described on the page [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles].
 
-The current value of the **verbose version sticker** is then compared to the **verbose version sticker** of the previously published image. If there is no change, then there is no need to refresh the image and the other parts of the building pipeline can be skipped.
+The current value of the **verbose version sticker** is then compared to the **verbose version sticker** of the previously published image. If there is no change, then there is no need to refresh the image and the rest of the building pipeline can be skipped.
 
-For this concept to work, there is a need of persisting the **verbose version sticker** values somewhere outside the image. The current implementation of the pipeline uses the **GitHub Gists**.
+For this concept to work, there is a need of persisting the **verbose version sticker** values somewhere outside the image. The current implementation of the building pipeline uses the **GitHub Gists**.
 
-Strictly speaking, the building of the helper image is necessary only if the final image needs to include the updated value of the **short version sticker** in its metadata (labels). Otherwise the first building step can be skipped completely.
+Strictly speaking, the building of the helper image is necessary only if the final persistent image needs to include the updated value of the **short version sticker** in its metadata (labels). Otherwise the first building step can be skipped completely.
 
-On the other hand, only this step is required for checking if the image refresh is needed.
+On the other hand, only this step is required for checking if the image needs a refresh.
 
 #### Building final image
 
-If the value of the **verbose version sticker** has changed since the last release, then the **final image** is built in the second step.
+If the value of the **verbose version sticker** has changed since the last release, then the **final persistent image** is built in the second step.
 
-This time also its labels `created` and `version-sticker` are set to the updated values from the helper image.
+This time also its labels `created` and `version-sticker` are set to the updated values from the temporary helper image.
 
 ### Concept of building sets of images
 
-Building and publishing sets of images involves two **Docker Hub** repositories that play two different roles described below.
+Building and publishing sets of images involves two **kinds of conceptual repositories** that play two different roles described below.
 
 The reasons for this decision include the following:
 
 - Having more freedom for experimenting by developing new images
 - Possibility to use repositories of different visibility (private or public)
 - **Docker Hub** does not support renaming of repositories
-- Dockerfiles and README files published automatically on **Docker Hub** are not always the correct ones
-- Automatic publishing of README files on **Docker Hub** is not flexible
-
-In practice, both repository roles could be played by a single **Docker Hub** repository. This would require a few adjustments in the implementation, but it is possible. However, the naming of the images and their tags will be a bigger challenge.
+- Dockerfiles and README files published automatically by building on the **Docker Hub** are not always the correct ones
+- Automatic publishing of README files by building on on the **Docker Hub** is not flexible enough
 
 ## Concept of separated image repositories
 
 ### Concept of a builder repository
 
-There is a repository, which is used only for building the images. It is referenced as a **builder repository**. This repository is bound to the **GitHub** repository, which contains the necessary resources.
+The first kind of the **conceptual repositories** is referenced as a **builder repository**.
 
-The **builder repository** is not intended for public use and it can be kept private. The related **GitHub** repository can also be kept private.
+There is only one **builder repository** and it is essentially just a **repository name**.
 
-The Dockerfile and the README files in the builder repository, that will be automatically published by the auto-builder on **Docker Hub**, are irrelevant and not used.
+All the images built on the building stage (local or another) will get this name and they will differ only by their tags.
 
-*Strictly speaking, you could go also without the builder repository, if you would prefer to build the images only locally and push them into the deployment repositories from the local stage. However, this is not the primary scenario of this project and it will not be described here.*
+The **builder repository** is not bound to the **GitHub** repository containing the resources for building the images. The **GitHub** repository needs to be cloned to the building stage.
 
-*There are also some other real world challenges. For example, there is a limit of max. 25 autobuild rules on Docker Hub (free plan), even if it is not documented. However, you can easily circumvent this by using multiple builder repositories as it is described on the page [Building stages][this-wiki-building-stages].*
+*Strictly speaking, the current implementation of the building pipeline allows using the builder repository as a secondary deployment repository during the development, but that is not an actual part of the concept.*
 
 ### Concept of deployment repositories
 
-The final images are pushed into one or more **deployment repositories** on **Docker Hub**.
+The second kind of the **conceptual repositories** is referenced as a **deployment repository**.
 
-The names of these repositories and the names of the image tags are independent from the ones in the **builder repository**.
+The **deployment repository** is **one or more** actual repository/repositories on the **Docker Hub** where the final images will be published.
 
-The **deployment repositories** are generally not bound to the **GitHub** repository used by the **builder repository**.
+There is a **one-to-many relation** between the builder repository and the deployment repositories.
 
-The final README files are explicitly published to the **deployment repositories** after the pushing of the images.
+The names of the deployment repositories and the tags of the images published there are independent from the ones used by the **builder repository**.
+
+The **deployment repositories** are not bound to the **GitHub** repository used by the **builder repository**. They also can be public or private.
 
 They are no Dockerfiles in the **deployment repositories**. The links to the Dockerfiles should be contained in the README files.
+
+The README files for the **deployment repositories** are prepared off-line by a provided utility and then transferred to the **Docker Hub**.
 
 ## Concept of metadata stores
 
 Achieving some of the [project goals][this-wiki-project-goals] and supporting the [concept of single image building](#concept-of-building-a-single-image) requires independent stores for persisting the required metadata.
 
-There should be two independent metadata stores - one for the **builder repository** and one for the **deployment repositories**. There are conceptually the same and generally contain the same kinds of metadata. However, there could be also be additional metadata in both of them.
+There should be two physically separated metadata stores - one for the **builder repository** and one for the **deployment repositories**. However, conceptually there is no difference between them and they also contain the same kinds of metadata. They also can be private or public.
 
-Both metadata stores could be private or public.
+Conceptually any persistent data store can be used. However, the current building pipeline implementation uses the **GitHub Gists**.
 
-Any persistent store could be used, but the current implementation uses the **GitHub Gists**.
-
-Currently there the following kinds of metadata stored in the **GitHub Gists**:
+Currently there are the following kinds of metadata stored in the **GitHub Gists**:
 
 - JSON endpoint for the `created` badge, which displays the time and date when the final image has been built
 - JSON endpoint for the `version-sticker` badge, which displays the **short version sticker** value
 - content of the **verbose version sticker**, which is used by the building pipeline and which is also linked with the `version-sticker` badge in the README file
 
-It should be understood, that the **GitHub Gist** belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in the decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the **GitHub Gist** belonging to the **builder repository** are taken into consideration.
+It should be understood, that the **GitHub Gist** belonging to the **deployment repositories** merely stores the metadata (e.g. badge endpoints) of the published images. It is maintained by the [building pipeline][this-wiki-how-building-works], but it does not participate in the decision making if an image needs to be refreshed. Only the `verbose version sticker` values from the **GitHub Gist** belonging to the **builder repository** are taken into the consideration.
 
 ## Other building concepts
 

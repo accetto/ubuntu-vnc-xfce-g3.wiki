@@ -1,6 +1,10 @@
 # Concepts of README files
 
-Updated: 2022-09-05
+Version: G3v2
+
+Updated: 2022-11-04
+
+***
 
 - [Concepts of README files](#concepts-of-readme-files)
   - [Introduction](#introduction)
@@ -26,7 +30,7 @@ It can help to read about the [Concepts of Dockerfiles][this-wiki-concepts-of-do
 
 ### Concept of separated README files
 
-By separating the README file intended for the **Docker Hub** from the file intended for the **GitHub** it's possible to solve the problem of the length limit and also to mitigate some other problems described above.
+By separating the README file intended for the **Docker Hub** from the README file intended for the **GitHub** it's possible to solve the problem of the length limit and also to mitigate some other problems described above.
 
 For each Docker image there will be two README files:
 
@@ -35,25 +39,21 @@ For each Docker image there will be two README files:
 
 Only the final length (see also below) of the `README-dockerhub.md` is limited to 25000 bytes.
 
-The README file for the **Docker Hub** is published automatically after the related image is pushed into its deployment repository on the **Docker Hub**. However, it can published also independently any time later.
-
-The README file for the **GitHub** is published during the usual **GitHub** commits.
+The README file for the **Docker Hub** is prepared off-line by a provided utility and then transferred to the **Docker Hub**.
 
 ### Concept of dynamic README files
 
-This concept is about updating the README file just before publishing it to the **Docker Hub**. This allows including some up-to-date dynamic data, for example the [version stickers][this-wiki-concepts-of-dockerfiles].
-
-On the other hand, the README file for the **GitHub** is intended to be more static. Its updates are expected to be published manually.
+This concept is about updating the README file before publishing it. This allows including some up-to-date dynamic data, for example the [version stickers][this-wiki-concepts-of-dockerfiles].
 
 ### Concept of templated README files
 
-This concept is about including variables into the README file templates and replacing them by the up-to-date data just before publishing.
+This concept is about including variables into the README file templates and replacing them by the up-to-date data during the preparation for publishing.
 
 ### Concept of README file composition
 
-This concept is about composing README files from several separated parts. Some of them can be also templated.
+This concept is about composing README files from several separated parts. Some of them can be templated.
 
-In the current implementation there is a composition of the main `README-dockerhub.md` file and the `readme-append.template` appendix file. The latter one contains the hyperlinks of the version sticker badges that contain some replacement variables.
+*In the current implementation there is a composition of the main `README-dockerhub.md` file and the `readme-append.template` appendix file. The latter one contains the hyperlinks of the version sticker badges that contain some replacement variables.*
 
 ***
 

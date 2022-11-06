@@ -1,6 +1,10 @@
 # Concepts of Dockerfiles
 
-Updated: 2022-09-05
+Version: G3v1, G3v2
+
+Updated: 2022-11-04
+
+***
 
 - [Concepts of Dockerfiles](#concepts-of-dockerfiles)
   - [Introduction](#introduction)

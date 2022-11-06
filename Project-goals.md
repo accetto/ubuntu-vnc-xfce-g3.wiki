@@ -1,8 +1,12 @@
-# Project goals and requirements
+# Project goal and requirements
 
-Updated: 2022-09-05
+Version: G3v2
 
-- [Project goals and requirements](#project-goals-and-requirements)
+Updated: 2022-11-04
+
+***
+
+- [Project goal and requirements](#project-goal-and-requirements)
   - [Project goals](#project-goals)
   - [Project requirements](#project-requirements)
     - [Efficient re-building and re-publishing](#efficient-re-building-and-re-publishing)
@@ -18,9 +22,7 @@ Updated: 2022-09-05
 
 ## Project goals
 
-The main project goal is to create a small automated engine for
-- building sets of configurable Docker images
-- publishing them to Docker Hub
+The main project goal is to develop a **free, simple and self-containing CI/CD pipeline** for **building sets of configurable Docker images** with minimal dependencies outside the project itself.
 
 ## Project requirements
 
@@ -46,11 +48,11 @@ The main project goal is to create a small automated engine for
 
 ### Separated and more flexible readme files
 
-- Readme files for the **GitHub** and **Docker Hub** repositories should be separated.
+- Readme files for the **GitHub** and the **Docker Hub** repositories should be separated.
 
-- Readme files for the **GitHub** repository should be more static and always up-to-date. They should not require any processing before displaying them.
+- Readme files for the **GitHub** repository can be long and they should not require any processing before publishing.
 
-- Readme files for the **Docker Hub**  repository can be more dynamic and they can require some processing before publishing.
+- Readme files for the **Docker Hub** repository should be below the limit of 25000 characters and they can require some processing before publishing.
 
 - Readme file templates should be supported.
 
@@ -64,17 +66,11 @@ The main project goal is to create a small automated engine for
 
 - It should be possible to re-publish the readme files without re-building the images.
 
-- The automatic readme publishing, which is a part of the image building on the **Docker Hub**, should still be supported.
-
-- Readme files should not be automatically re-published if the images have not been also re-published.
-
-- It should be possible to enforce the re-publishing of the readme file during the auto-building on the **Docker Hub**, even if the built image will not be eventually re-published.
-
 ## Building pipeline requirements
 
 ### Common building pipeline
 
-- The same building code should be used for building images locally and on the **Docker Hub**.
+- The same building code should be used for building the images on all stages, including the local one.
 
 - By building locally, it should be possible to execute the complete building pipeline or only a part of it.
 
@@ -82,7 +78,7 @@ The main project goal is to create a small automated engine for
 
 ### Supporting automated building
 
-- Building pipeline should support automated building (CI).
+- Building pipeline should support the stages that support CI/CD (e.g. the **GitLab**).
 
 - Automated building should minimize dependencies on external resources.
 
