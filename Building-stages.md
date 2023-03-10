@@ -2,7 +2,7 @@
 
 Version: G3v2
 
-Updated: 2022-11-04
+Updated: 2023-08-10
 
 ***
 
@@ -111,6 +111,8 @@ Defines the string, which will be used as the suffix of the `short version stick
 
 Defines the name of the owner of the deployment repositories on the **Docker Hub**. For example, `REPO_OWNER_NAME="accetto"`.
 
+This variable is mandatory and must be always set.
+
 #### Variable `GIST_ID`
 
 This is the `ID` of the **Github Gist** belonging to the **builder repository**. It stores the metadata used by building process. The **verbose version stickers** from this **GitHub Gist** are used by deciding if a particular image needs a refresh.
@@ -128,6 +130,8 @@ The reserved repository name `void` will block publishing to the repository.
 #### Variable `BUILDER_REPO`
 
 The name of the building repository. For example, `BUILDER_REPO="headless-ubuntu-g3"`.
+
+This variable is mandatory and must be always set.
 
 #### Variable `FORCE_PUBLISHING_BUILDER_REPO`
 
