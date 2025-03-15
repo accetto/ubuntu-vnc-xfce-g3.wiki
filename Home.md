@@ -1,4 +1,4 @@
-# Headless Ubuntu/Xfce containers with VNC/noVNC (Generation 3v2)
+# Headless Ubuntu/Xfce containers with VNC/noVNC
 
 ## accetto/ubuntu-vnc-xfce-g3
 
