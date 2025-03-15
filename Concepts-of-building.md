@@ -1,8 +1,8 @@
 # Concepts of building
 
-Version: G3v2
+Version: G3v7
 
-Updated: 2022-11-04
+Updated: 2025-03-15
 
 ***
 
@@ -35,7 +35,8 @@ It can help to read about the [Concepts of Dockerfiles][this-wiki-concepts-of-do
 
 ## Concepts of building process
 
-There are actually two different building process concepts. The first one is about **building a single image** and the other one is about **building and publishing sets of images** into the **Docker Hub** repositories.
+There are actually two different building process concepts.
+The first one is about **building a single image** and the other one is about **building and publishing sets of images** into the **Docker Hub** repositories.
 
 ### Concept of building a single image
 
@@ -43,21 +44,29 @@ Building a single image is generally a two step process.
 
 #### Building helper image
 
-In the first step a temporary **helper image** is built. It is used only for getting the current values of the **version stickers**. The concept of the **version stickers** is described on the page [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles].
+In the first step a temporary **helper image** is built.
+It is used for getting the current values of the **version stickers** and as an external cache by building the final image.
+
+The concept of the **version stickers** is described on the page [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles].
 
 The current value of the **verbose version sticker** is then compared to the **verbose version sticker** of the previously published image. If there is no change, then there is no need to refresh the image and the rest of the building pipeline can be skipped.
 
 For this concept to work, there is a need of persisting the **verbose version sticker** values somewhere outside the image. The current implementation of the building pipeline uses the **GitHub Gists**.
 
-Strictly speaking, the building of the helper image is necessary only if the final persistent image needs to include the updated value of the **short version sticker** in its metadata (labels). Otherwise the first building step can be skipped completely.
+Strictly speaking, till the pipeline version `G3v7`, the building of the helper image was only necessary, when the final persistent image needed to include the updated value of the **short version sticker** in its metadata (labels).
+Otherwise the first building step could be skipped completely.
 
-On the other hand, only this step is required for checking if the image needs a refresh.
+Since the `G3v7` pipeline is the temporary image used as an external cache by building the final image.
+
+Still, only this step is required for checking if the image needs a refresh.
 
 #### Building final image
 
 If the value of the **verbose version sticker** has changed since the last release, then the **final persistent image** is built in the second step.
 
 This time also its labels `created` and `version-sticker` are set to the updated values from the temporary helper image.
+
+Since the version `G3v7` of the pipeline, the temporary image is used as an external cache by building the final image and then it's deleted.
 
 ### Concept of building sets of images
 

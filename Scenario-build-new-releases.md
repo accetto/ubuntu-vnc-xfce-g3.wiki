@@ -1,8 +1,8 @@
 # Build new image releases
 
-Version: G3v2
+Version: G3v7
 
-Updated: 2022-11-04
+Updated: 2025-03-15
 
 ***
 
@@ -13,7 +13,7 @@ Updated: 2022-11-04
 
 ## Introduction
 
-This is a **local stage** scenario using the **second version** (G3v2) of the building pipeline.
+This is a **local stage** scenario using the **seventh version** (G3v7) of the building pipeline.
 
 It's assumed that you have already prepared the local stage as it is described on the page [Local building example][this-github-local-building-example].
 
@@ -87,13 +87,15 @@ Scroll down to the `Labels` part of the output:
 
 ```json
 "Labels": {
+    "any.accetto.built-by": "docker",
     "any.accetto.version-sticker": "null",
-    "org.label-schema.vcs-ref": "a8b088d",
+    "org.label-schema.vcs-ref": "b7e1407",
     "org.label-schema.vcs-url": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.authors": "accetto",
-    "org.opencontainers.image.created": "2022-11-04T17:20:44Z",
+    "org.opencontainers.image.created": "2025-03-15T10:25:39Z",
     "org.opencontainers.image.description": "Headless Ubuntu/Xfce/VNC/noVNC containers with Internet browsers",
     "org.opencontainers.image.documentation": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
+    "org.opencontainers.image.ref.name": "ubuntu",
     "org.opencontainers.image.source": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.title": "accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.url": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
@@ -118,13 +120,15 @@ Let's skip the repetition and inspect the `Labels` of the new image:
 
 ```json
 "Labels": {
-    "any.accetto.version-sticker": "ubuntu20.04.5-firefox106.0.2",
-    "org.label-schema.vcs-ref": "a8b088d",
+    "any.accetto.built-by": "docker",
+    "any.accetto.version-sticker": "ubuntu24.04.1-firefox136.0.1",
+    "org.label-schema.vcs-ref": "b7e1407",
     "org.label-schema.vcs-url": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.authors": "accetto",
-    "org.opencontainers.image.created": "2022-11-04T17:32:43Z",
+    "org.opencontainers.image.created": "2025-03-15T10:25:39Z",
     "org.opencontainers.image.description": "Headless Ubuntu/Xfce/VNC/noVNC containers with Internet browsers",
     "org.opencontainers.image.documentation": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
+    "org.opencontainers.image.ref.name": "ubuntu",
     "org.opencontainers.image.source": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.title": "accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.url": "https://github.com/accetto/ubuntu-vnc-xfce-g3",

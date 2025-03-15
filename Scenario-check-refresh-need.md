@@ -1,8 +1,8 @@
 # Check if image refresh is needed
 
-Version: G3v2
+Version: G3v7
 
-Updated: 2022-11-04
+Updated: 2025-03-15
 
 ***
 
@@ -21,31 +21,47 @@ In this scenario we are interested only if a particular image needs to be refres
 
 They are two approaches to this question.
 
-We can generate the up-to-date **verbose version sticker** value and compare it *per human* with the already published value. We will call this way [Decision by human](#decision-by-human).
+We can generate the up-to-date **verbose version sticker** value and compare it *per human* with the already published value.
+We will call this way [Decision by human](#decision-by-human).
 
-The other approach is to do the comparison *per machine*. The only difference is, that *the machine* will need to use the values from the **GitHub Gist** belonging to the **builder repository**. We will call this scenario [Decision by machine](#decision-by-machine).
+The other approach is to do the comparison *per machine*. The only difference is, that *the machine* will need to use the values from the **GitHub Gist** belonging to the **builder repository**.
+We will call this scenario [Decision by machine](#decision-by-machine).
 
-You will notice that in these scenarios no permanent images are created. Indeed, only a temporary helper image is needed to answer the question.
+You will notice that in these scenarios no permanent images are created.
+Indeed, only a temporary helper image is needed to answer the question.
 
-So let's check, if the image with Firefox needs to be refreshed. It would be the image [accetto/ubuntu-vnc-xfce-g3-firefox][accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3].
+So let's check, if the image with Firefox needs to be refreshed.
+It would be the image [accetto/ubuntu-vnc-xfce-g3-firefox][accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3].
 
 *It is obvious, that if you will perform these scenario sometimes later, your actual results will be probably different.*
 
-By building images locally, we are not always interested if anything has changed since the previous release. We often want to build the image in any case and therefore we can simply skip the building the **helper image**.
+By building images locally, we are not always interested if anything has changed since the previous release.
+We often want to build the image in any case and therefore we can simply skip the building the **helper image**.
 
 However, there are also other reasons for executing the `pre_build` hook script, which builds the **helper image**.
 
-It is then, when we want to build our target image with the updated `version-sticker` labels. That scenario is described on the page [Build new image releases][this-wiki-scenario-build-new-releases].
+It is then, when we want to build our target image with the updated `version-sticker` labels.
+That scenario is described on the page [Build new image releases][this-wiki-scenario-build-new-releases].
 
-The other reason could be the refreshing of the `g3-cache`. However, this can be done also by the executing of the `cache` hook script directly.
+The other reason could be the refreshing of the `g3-cache`.
+However, this can be done also by the executing of the `cache` hook script directly.
 
-*Remark: Actually we can build images really simply by using the provided utility script `ci-builder.sh` (check the page [Local building example][this-github-local-building-example] for more information). However, we want to illustrate some concepts here.*
+Also, since the version `G3v7` of the building pipeline, the `build` hook script uses the temporary helper image as an external cache.
+It's also responsible for deleting it afterwards.
+
+Using an external cache significantly speeds up the building of the final image.
+
+*Remark: Actually, the simplest way of building images is to use the provided utility script `ci-builder.sh` (check the page [Local building example][this-github-local-building-example] for more information).
+However, here we wanted to illustrate the concepts.*
 
 ## Decision by human
 
 In this case we don't need to do any additional configuration.
 
-We can go straight ahead and execute the hook script `pre_build`. It will build a temporary helper image, store the version sticker values into the temporary helper files and then remove the helper image.
+We can go straight ahead and execute the hook script `pre_build`.
+It will build a temporary helper image, store the version sticker values into the temporary helper files.
+
+Note that since the pipeline `G3v7`, the helper image will not be deleted by the `pre_build` hook script, but the `build` hook script, after using it as an external cache.
 
 The first time we often also want to refresh the Docker builder's cache, so we provide the additional argument `--no-cache`:
 
@@ -110,7 +126,7 @@ Therefore the helper file `scrap-version_sticker-verbose_previous.tmp`, which ha
 
 The other two helper files, `scrap-version_sticker_current.tmp` and `scrap-version_sticker-verbose_current.tmp`, contain the correct up-to-date values. They would be used by other hook scripts.
 
-You can also see from the console output, that the helper image has been named `accetto/devops-headless-ubuntu-g3:latest-firefox_helper`.
+You can also see from the console output, that the helper image has been named `accetto/devops-headless-ubuntu-g3:latest-firefox-helper:latest`.
 
 Why this name? These are the reasons:
 
@@ -120,9 +136,10 @@ Why this name? These are the reasons:
 
 - I've provided the input arguments `dev` and `latest-firefox` to the hook script `pre_build` and according to the code in the file `env.rc` it resulted into the image tag `latest-firefox`.
 
-- According to the code in the file `env.rc`, the helper image name got the suffix `_helper`.
+- According to the variable `${helper_suffix}` in the file `env.rc`, the helper image name got the suffix `-helper` and it gets no explicit tag.
 
-The same naming rules are followed in all cases. However, the **helper image** name suffix is specific to the `pre_build` hook script.
+The same naming rules are followed in all cases.
+However, the **helper image** name suffix is specific to the `pre_build` hook script.
 
 ## Decision by machine
 

@@ -1,18 +1,21 @@
 # Project versions
 
-Version: G3v2
+Version: G3v7
 
-Updated: 2022-11-04
+Updated: 2025-03-15
 
 ***
 
-## Project versions
+## About project versions
 
-There have been two versions of this project till now.
+There have been several versions of this project till now.
+This page describes only the more significant ones.
 
-The version differ only by the building pipeline, not by the Docker images themselves. The `Dockerfile`, apart from using the new local `g3-cache`, stays conceptually unchanged.
+The versions usually differ only by the building pipeline, not by the Docker images themselves.
 
-The **first version** (G3v1, or simply G3) will still be available in the **GitHub** repository as the branch `archived-generation-g3v1`.
+The `Dockerfiles`, apart from some particular differences, stay conceptually unchanged.
+
+The previous versions are still available in this **GitHub** repository as the branches named as `archived-generation-g3v{d}`.
 
 ### Version G3v2
 
@@ -24,3 +27,14 @@ The version `G3v2` brings the following major changes comparing to the previous 
 - The **local stage** is the default building stage now. However, the new building pipeline has already been tested also with a local **GitLab** installation in a Docker container on a Linux machine.
 - Automatic publishing of README files to the **Docker Hub** has been removed, because it was not working properly any more. However, the README files for the **Docker Hub** can still be prepared with the provided utility `util-readme.sh` and then copy-and-pasted to the **Docker Hub** manually.
 
+### Version G3v7
+
+The version `G3v7` has brought an improved building pipeline.
+
+The final images can be built significantly faster, because the temporary helper images are used as external caches.
+
+Check the page [How building works][this-wiki-how-building-works] for more information.
+
+***
+
+[this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works

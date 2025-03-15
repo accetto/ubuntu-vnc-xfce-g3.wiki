@@ -1,8 +1,8 @@
 # How building works
 
-Version: G3v2
+Version: G3v7
 
-Updated: 2022-11-04
+Updated: 2025-03-15
 
 ***
 
@@ -28,17 +28,23 @@ Updated: 2022-11-04
 
 ## Introduction
 
-This page describes the actual implementation of the **second version** (G3v2) of the **building pipeline**.
+This page describes the actual implementation of the **seventh version** (G3v7) of the **building pipeline**.
 
 Before reading this page it can be helpful to read the pages [Concepts of Dockerfiles][this-wiki-concepts-of-dockerfiles], [Concepts of building][this-wiki-concepts-of-building], [Concepts of README files][this-wiki-concepts-of-readme-files] and [Building stages][this-wiki-building-stages] first.
 
-The **building pipeline** originally began as a mirror of the standard **Docker Hub** auto-building pipeline as it is described on the page [Advanced automated builds][docker-doc-autobuild-advanced]. However, it has evolved a little bit since then.
+The **building pipeline** originally began as a mirror of the standard **Docker Hub** auto-building pipeline as it's described on the page [Advanced automated builds][docker-doc-autobuild-advanced].
+However, it has evolved since then.
 
-The **Docker Hub** has removed the auto-building feature from the free plan and therefore the building on the **Docker Hub** stage has been abandoned.
+Later the **Docker Hub** has removed the auto-building feature from the free plan and therefore the building on the **Docker Hub** stage has been abandoned.
 
-The **local stage** is the default place for building the images now. Also a CI/CD building in a local **GitLab** installation in a Docker container on a Linux machine has already been tested.
+The **local stage** is the default place for building the images now.
+Also CI/CD building in **GitLab** has been sucessfuly tested, e.g. using a local GitLab installation in Docker container.
 
-It should be noticed, that the version **G3v2** of the building pipeline offers a significantly higher performance by building sets of images or by repeated builds. It's achieved by utilizing the local `g3-cache`, which is described separately.
+The version `G3v2` of the building pipeline brought a significantly higher performance by building sets of images or by repeated builds.
+
+It has been achieved by utilizing the local `g3-cache`, which is described separately.
+
+The `G3v7` pipeline builds the images even faster, because a temporary helper image is used as an external cache.
 
 ## Building pipeline
 
@@ -107,7 +113,8 @@ This file prepares the building environment and is conceptually close to a *conf
 
 The code in `env.rc` processes the input arguments `branch` and `blend` and sets all the variables, that are necessary for building a particular image.
 
-The best description is probably an example of a possible source code. Note that this is not the actual code, but an illustration of the concept.
+The best description is probably an example of a possible source code.
+Note that this is not the actual up-to-date code, but an illustration of the concept.
 
 ```bash
 case "${_branch}" in
@@ -226,32 +233,42 @@ This script builds a temporary **helper image**, gets the current **verbose vers
 
 Then it gets the **verbose version sticker** value of the previous image release from the **GitHub Gist** belonging to the **builder repository** and stores the value into the temporary helper file `scrap-version_sticker-verbose_previous.tmp`.
 
-The contents of the both helper files are then compared and if they are the same, then an another temporary helper file named `scrap-demand-stop-building` is created. The file is actually empty, but its sheer presence has the meaning of a **demand building stop** command.
+The contents of the both helper files are then compared and if they are the same, then an another temporary helper file named `scrap-demand-stop-building` is created.
+The file is actually empty, but its sheer presence has the meaning of a **demand building stop** command.
 
-The comparison itself can be overridden and the image re-building can be forced by setting the environment variable `FORCE_BUILDING=1`. The environment variable `PROHIBIT_BUILDING=1` has the opposite effect.
+The comparison itself can be overridden and the image re-building can be forced by setting the environment variable `FORCE_BUILDING=1`.
+The environment variable `PROHIBIT_BUILDING=1` has the opposite effect.
 
 If the building process should continue, then the **short version sticker** value is got using the **helper image**. The value is stored into the temporary helper file `scrap-version_sticker_current.tmp`.
 
-After that the temporary **helper image** is not needed any more and it is deleted.
+Till the pipeline version `G3v7`, the temporary **helper image** was not needed any more and it was deleted.
 
-Executing the `pre_build` hook script is not necessary in all scenarios.
+It was required only if the up-to-date **version sticker** values were needed.
+This was usually the case when the images had to be published to the **Docker Hub**.
 
-It is required only if the up-to-date **version sticker** values are needed. This is usually the case when the images are to be published to the **Docker Hub**.
+However, since the pipeline `G3v7`, the temporary helper image is also used as an exernal cache by building the final image.
+
+Strictly speaking, executing the `pre_build` hook script is still not necessary in all scenarios, but using an external cache significantly speeds up the image building.
 
 As it can be seen from the actual source code, the `pre_build` hook script can process also additional Docker CLI arguments, that will be passed to the internally used `docker build` command (notice the part `docker build $@`). Probably the most usual case is for refreshing the Docker builder cache:
 
 ```bash
-./docker/hooks/pre_build dev vnc --no-cache
+./docker/hooks/pre_build dev latest --no-cache
 ```
 
 The **Docker builder cache** should not be confused with the local `g3-cache`, which is described separately.
 
 The `pre_build` hook script always refreshes the local `g3-cache` before it starts building the temporary helper image. It uses the helper script `cache` for that.
 
-It should be noticed, that the temporary **helper image** name has the name and the tag of the **builder repository**. Additionally, its name gets the suffix `_helper` by default.
+It should be noticed, that the temporary **helper image** name has the name and the tag of the **builder repository**.
+
+Additionally, its name gets the suffix `${helper_suffix}` (`-helper` by default) and it gets no explicit tag.
+
+The variable `${helper_suffix}` is declared and set in the `env.rc` hook script.
+
+Note that since the `G3v7` pipeline the temporary helper image **is not** deleted by the `pre_build` hook script.
 
 **TIP**: The `pre_build` hook script is the only script you need to execute, if you only want to check, if the image needs a refresh.
-
 
 ### Hook script `build`
 
@@ -265,7 +282,25 @@ Similar to the previously described `pre_build` hook script, the `build` hook sc
 
 It should be noticed, that the final image has the name and the tag of the **builder repository**.
 
+Note that since the `G3v7` pipeline the temporary helper image is used as an external cache during the image building and deleted afterwards.
+
 **TIP**: The `build` hook script is the only script you have to execute, if you want to build an image only for a local use and you are not interested in the up-to-date values of the image's labels.
+
+Note that if you build an image without building the helper image, then there will be an error message about trying to remove the non-existing helper image.
+You can safely ignore the message.
+
+For example:
+
+```shell
+### The next line would build the helper image, but it was not executed.
+#./docker/hooks/pre_build dev latest
+
+./docker/hooks/build dev latest
+
+### then somewhere near the end of the log
+Removing helper image
+Error response from daemon: No such image: accetto/ubuntu-g3_latest-helper:latest
+```
 
 ### Hook script `push`
 

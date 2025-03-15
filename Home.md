@@ -6,9 +6,9 @@
 
 ***
 
-Version: G3v2
+Version: G3v7
 
-Updated: 2022-11-05
+Updated: 2025-03-15
 
 ***
 
@@ -33,15 +33,25 @@ Updated: 2022-11-05
 - Utilities
   - [Script `util-readme.sh`][this-wiki-utility-util-readme]
 
-This Wiki contains the supplementary documentation for the **GitHub** repository [accetto/ubuntu-vnc-xfce-g3][this-github].
+This Wiki contains the supplementary documentation for the **GitHub** repository [accetto/ubuntu-vnc-xfce-g3][this-github] and the following sibling projects:
+
+- [accetto/headless-drawing-g3][accetto-github-headless-drawing-g3]
+- [accetto/debian-vnc-xfce-g3][accetto-github-debian-vnc-xfce-g3]
+- [accetto/headless-coding-g3][accetto-github-headless-coding-g3]
 
 The repository contains resources for building Docker images based on [Ubuntu 20.04 LTS][docker-ubuntu] with [Xfce][xfce] desktop environment and [VNC][tigervnc]/[noVNC][novnc] servers for headless use.
 
 It is the **third generation** (G3) of my headless desktop images. The general description of the changes and features comparing to the previous generations is in the main [README][this-readme]. On the other hand, the information provided here is more technical and it's intended for developers and image builders.
 
-It's the **second version** (G3v2) of the project that is described here.
+It's the **seventh version** (G3v7) of the project that is described here.
 
-It should be noticed, that the version **G3v2** of the building pipeline offers a significantly higher performance by building sets of images or by repeated builds. It's achieved by utilizing the local `g3-cache`, which is described separately.
+The version `G3v2` of the building pipeline brought a significantly higher performance by building sets of images or by repeated builds.
+
+It has been achieved by utilizing the local `g3-cache`, which is described separately.
+
+The `G3v7` pipeline builds the images even faster, because a temporary helper image is used as an external cache.
+
+See the page [Concepts of building][this-wiki-concepts-of-building] for more information.
 
 If you still need the description of the first version of the project, you have to clone the branch `archived-generation-g3v1` of this Wiki:
 
@@ -53,7 +63,6 @@ If you are looking for more information about the main concepts of **features** 
 
 ***
 
-[this-wiki-home]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki
 [this-wiki-project-goals]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Project-goals
 [this-wiki-project-versions]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Project-versions
 [this-wiki-concepts-of-dockerfiles]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-dockerfiles
@@ -73,6 +82,10 @@ If you are looking for more information about the main concepts of **features** 
 [this-github]: https://github.com/accetto/ubuntu-vnc-xfce-g3
 [this-changelog]: https://github.com/accetto/ubuntu-vnc-xfce-g3/blob/master/CHANGELOG.md
 [this-readme]: https://github.com/accetto/ubuntu-vnc-xfce-g3/blob/master/README.md
+
+[accetto-github-headless-drawing-g3]: https://github.com/accetto/headless-drawing-g3
+[accetto-github-debian-vnc-xfce-g3]: https://github.com/accetto/debian-vnc-xfce-g3
+[accetto-github-headless-coding-g3]: https://github.com/accetto/headless-coding-g3
 
 [docker-ubuntu]: https://hub.docker.com/_/ubuntu/
 
