@@ -3,7 +3,7 @@
 # starting patterns with '/' disables recursivity
 # ending patterns with '/' specifies directories
 # starting patterns with '!' negates them
-# standard glob patterns (shell paterns) work:
+# standard glob patterns (shell patterns) work:
 # '*' matches zero oro more characters
 # '?' matches a single characters
 # '[abc]' matches the characters inside the brackets
@@ -12,11 +12,8 @@
 # recommended files on 'https://github.com/github/gitignore'
 
 .vscode
-.debugger*
-.developer*
-*.log
-avanti*
-debug*
+.secret*
 scrap*
 secret*
 TODO*
+*.log

@@ -239,13 +239,9 @@ Similarly, setting the environment variable `PROHIBIT_BUILDING=1` would prevent 
 ***
 
 [this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
-[this-wiki-building-stages]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Building-stages
 [this-wiki-scenario-build-new-releases]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Scenario-build-new-releases
 
 [accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-g3
 [accetto-dockerhub-ubuntu-vnc-xfce-firefox-g3-sticker-latest]: https://gist.githubusercontent.com/accetto/0a15ef0eb6add3a671bb2916b0d2b9d3/raw/ubuntu-vnc-xfce-firefox-g3@latest@version-sticker-verbose.txt
 
-[accetto-docker-dev-ubuntu-vnc-xfce-g3]: https://hub.docker.com/r/accetto/dev-ubuntu-vnc-xfce-g3
-
-[accetto-github-gist-ubuntu-vnc-xfce-g3-builder]: https://gist.github.com/accetto/85dc7b7203d3153b53716f77f6f3d550
 [this-github-local-building-example]: https://github.com/accetto/ubuntu-vnc-xfce-g3/blob/master/readme-local-building-example.md

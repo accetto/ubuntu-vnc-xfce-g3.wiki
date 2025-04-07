@@ -1,8 +1,8 @@
 # How `g3-cache` works
 
-Version: G3v2
+Version: G3v7
 
-Updated: 2023-03-11
+Updated: 2025-04-06
 
 ***
 
@@ -30,6 +30,13 @@ You can learn more about the concept on the Wiki page ["Concepts of `g3-cache`"]
 If you are on Windows, you can encounter the problem of missing `wget` utility. It is used by refreshing the `g3-cache` and it's available on Linux by default.
 
 On Windows you have generally two choices. You can build your images inside the `WSL` environment or you can download the `wget.exe` application for Windows. Make sure to update also the `PATH` environment variable appropriately.
+
+Since the version `25.04` the availability of the utility is checked.
+
+The checking can be skipped by setting the environment variable `IGNORE_MISSING_WGET=1`.
+
+The selected packages still will be downloaded into a temporary image layer, but not into the project's
+`.g3-cache` folder nor the shared one, defined by the variable `SHARED_G3_CACHE_PATH`.
 
 ## Local `g3-cache`
 

@@ -1,8 +1,8 @@
 # Building stages
 
-Version: G3v2
+Version: G3v7
 
-Updated: 2023-08-10
+Updated: 2025-04-06
 
 ***
 
@@ -24,6 +24,8 @@ Updated: 2023-08-10
       - [Variable `FORCE_PUBLISHING_BUILDER_REPO`](#variable-force_publishing_builder_repo)
       - [Variable `KEEP_HELPER_FILES`](#variable-keep_helper_files)
       - [Variable `SHARED_G3_CACHE_PATH`](#variable-shared_g3_cache_path)
+      - [Variables `FEATURES_xxx`](#variables-features_xxx)
+      - [Variable `IGNORE_MISSING_WGET`](#variable-ignore_missing_wget)
     - [Secret environment variables](#secret-environment-variables)
       - [Variable `GIST_TOKEN`](#variable-gist_token)
       - [Variables `DOCKERHUB_USERNAME`, `DOCKERHUB_PASSWORD`](#variables-dockerhub_username-dockerhub_password)
@@ -83,7 +85,6 @@ source ./docker/hooks/my-secrets.rc
 ```
 
 If the file is named `secrets.rc` and copied into the folder `docker/hooks/`, then it is sourced automatically by the hook script `env.rc`.
-
 
 ### Non-secret variables
 
@@ -149,6 +150,25 @@ If set to **1**, then the hook script `post_push` will not remove the temporary 
 
 This variable contains the absolute path to the shared `g3-cache`, which can be used for initializing the local `g3-cache`, which must be always placed inside the Docker building context. The `g3-cache` is described separately.
 
+#### Variables `FEATURES_xxx`
+
+These variables allow to disable the features that are enabled by default.
+They should be set to zero.
+
+The following variables of this kind are currently supported:
+
+- `FEATURES_NOVNC`
+- `FEATURES_FIREFOX_PLUS`
+- `FEATURES_OVERRIDING_ENVV`
+
+#### Variable `IGNORE_MISSING_WGET`
+
+This variable allows to disable the checking for `wget` utility, which is done by default since the version `25.04`.
+
+The variable should be set to `1`.
+
+See the page [How `g3-cache` works][this-wiki-how-g3-cache-works] for more information.
+
 ### Secret environment variables
 
 #### Variable `GIST_TOKEN`
@@ -163,7 +183,6 @@ It should be understood that this **PAT** could have access to all the **GitHub 
 
 This secret is created on the **GitHub** and it is used for modifying the **GitHub Gists**.
 
-
 #### Variables `DOCKERHUB_USERNAME`, `DOCKERHUB_PASSWORD`
 
 These secrets are required for pushing the images to the **Docker Hub**.
@@ -174,10 +193,9 @@ These secrets are created on the **Docker Hub** and they used for accessing the 
 
 ***
 
-[this-wiki-concepts-of-building]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-building
-[this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
-[this-wiki-how-ci-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-CI-works
 [this-wiki-utility-util-readme]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Utility-util-readme
+
+[this-wiki-how-g3-cache-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-g3-cache-works#ensure-wget-utility
 
 [this-github-utility-util-builder]: https://github.com/accetto/ubuntu-vnc-xfce-g3/blob/master/readme-builder.md
 [this-github-utility-util-ci-builder]: https://github.com/accetto/ubuntu-vnc-xfce-g3/blob/master/readme-ci-builder.md

@@ -38,7 +38,7 @@ However, it has evolved since then.
 Later the **Docker Hub** has removed the auto-building feature from the free plan and therefore the building on the **Docker Hub** stage has been abandoned.
 
 The **local stage** is the default place for building the images now.
-Also CI/CD building in **GitLab** has been sucessfuly tested, e.g. using a local GitLab installation in Docker container.
+Also CI/CD building in **GitLab** has been successfully tested, e.g. using a local GitLab installation in Docker container.
 
 The version `G3v2` of the building pipeline brought a significantly higher performance by building sets of images or by repeated builds.
 
@@ -246,7 +246,7 @@ Till the pipeline version `G3v7`, the temporary **helper image** was not needed 
 It was required only if the up-to-date **version sticker** values were needed.
 This was usually the case when the images had to be published to the **Docker Hub**.
 
-However, since the pipeline `G3v7`, the temporary helper image is also used as an exernal cache by building the final image.
+However, since the pipeline `G3v7`, the temporary helper image is also used as an external cache by building the final image.
 
 Strictly speaking, executing the `pre_build` hook script is still not necessary in all scenarios, but using an external cache significantly speeds up the image building.
 
@@ -364,7 +364,3 @@ The Wiki page ["Utility util-readme.sh"][this-wiki-utility-util-readme] describe
 [this-wiki-utility-util-readme]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Utility-util-readme
 
 [docker-doc-autobuild-advanced]: https://docs.docker.com/docker-hub/builds/advanced/
-[docker-doc-build-with-buildkit]: https://docs.docker.com/develop/develop-images/build_enhancements/
-
-[this-wiki]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki
-[this-wiki-version-sticker]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Version-sticker

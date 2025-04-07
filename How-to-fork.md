@@ -95,7 +95,7 @@ Next you have to create two **GitHub Gists**.
 
 One **GitHub Gist** will belong to the **builder repository** (actually to the **building stage**) and the other one to all the **deployment repositories** together.
 
-It makes no difference in which order they are creaed or how they are named. The actual assignment is done by storing their `ID` values into the environment variables `GIST_ID` and `DEPLOY_GIST_ID`.
+It makes no difference in which order they are created or how they are named. The actual assignment is done by storing their `ID` values into the environment variables `GIST_ID` and `DEPLOY_GIST_ID`.
 
 The **GitHub Gist** `ID` value can be extracted from its URL.
 
@@ -138,14 +138,12 @@ The also do not need to be connected to the **GitHub** repository.
 
 [this-wiki-project-versions]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Project-versions
 [this-wiki-concepts-of-building]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-building
-[this-wiki-concepts-of-readme-files]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Concepts-of-readme-files
 [this-wiki-building-stages]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/Building-stages
 [this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
 [this-wiki-how-ci-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-CI-works
 
 [this-wiki-image-github-gists-all]: images/github-gists-01.png
 
-[accetto-docker-dev-ubuntu-vnc-xfce-g3]: https://hub.docker.com/r/accetto/dev-ubuntu-vnc-xfce-g3
 [accetto-docker-ubuntu-vnc-xfce-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-g3
 [accetto-docker-ubuntu-vnc-xfce-chromium-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-chromium-g3
 [accetto-docker-ubuntu-vnc-xfce-firefox-g3]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox-g3

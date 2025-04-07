@@ -5,7 +5,7 @@ Dockerfile linguist-documentation=false
 Dockerfile linguist-language=Dockerfile
 Dockerfile linguist-detectable=true
 
-# Set default behaviour, in case users don't have core.autocrlf set.
+# Set default behaving, in case users don't have core.autocrlf set.
 * text=auto
 
 # Explicitly declare text files we want to always be normalized and converted 
