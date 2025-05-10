@@ -1,8 +1,8 @@
 # How `g3-cache` works
 
-Version: G3v7
+Version: G3v8
 
-Updated: 2025-04-06
+Updated: 2025-04-0626
 
 ***
 
@@ -74,7 +74,8 @@ If the folder already existed, then it checks if all the required packages are a
 
 If the folder did not exist or some packages were not available, then it tries to refresh the **local** `g3-cache` content by copying it from the **shared** `g3-cache`.
 
-However, the shared `g3-cache` will be skipped, if the environment variable `SHARED_G3_CACHE_PATH` is not set or the defined folder is not accessible.
+However, the shared `g3-cache` update will be skipped, if the environment variable `SHARED_G3_CACHE_PATH` is not set or the defined folder is not accessible or writable.
+This validation has been updated in the version `G3v8` (Release `25.05`).
 
 If the required package could not be copied from the shared `g3-cache`, the it will be downloaded ad-hoc from the external sources on the Internet.
 

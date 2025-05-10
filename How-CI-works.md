@@ -1,8 +1,8 @@
 # How CI works
 
-Version: G3v2
+Version: G3v8
 
-Updated: 2022-11-04
+Updated: 2025-04-27
 
 ***
 
@@ -48,9 +48,12 @@ The description of this utility is now stored in the project's repository - see 
 
 The utility also offers the embedded help.
 
+Since the version `G3v8` (Release `25.05`) there are also some modifications and new commands, that support updating the `deployment gists` on the **Git Hub** using the "historical" data from the previously published images.
+The images can be simply pulled from the **Docker Hub** and the `post_push` hook script will use them for extracting the values for the gists and the badges.
+
 ## Script `builder.sh`
 
-The utility script `builder.sh` is intended for building the individual images and for executing the individual hook scripts of the building pipeline. It is also used by the utility script `ci-builder.sh`.
+The utility script `builder.sh` is intended for building the individual images and for executing the individual hook scripts of the building pipeline. It's also used by the utility script `ci-builder.sh`.
 
 The description of this utility is now stored in the project's repository - see [Utility builder.sh][this-github-utility-util-builder].
 

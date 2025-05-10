@@ -6,9 +6,9 @@
 
 ***
 
-Version: G3v7
+Version: G3v8
 
-Updated: 2025-04-06
+Updated: 2025-04-26
 
 ***
 
@@ -43,7 +43,7 @@ The repository contains resources for building Docker images based on [Ubuntu 20
 
 It is the **third generation** (G3) of my headless desktop images. The general description of the changes and features comparing to the previous generations is in the main [README][this-readme]. On the other hand, the information provided here is more technical and it's intended for developers and image builders.
 
-It's the **seventh version** (G3v7) of the project that is described here.
+It's the **eighths version** (G3v8) of the project that is described here.
 
 The version `G3v2` of the building pipeline brought a significantly higher performance by building sets of images or by repeated builds.
 

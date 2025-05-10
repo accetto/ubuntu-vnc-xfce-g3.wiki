@@ -1,8 +1,8 @@
 # Project versions
 
-Version: G3v7
+Version: G3v8
 
-Updated: 2025-03-15
+Updated: 2025-04-26
 
 ***
 
@@ -29,12 +29,26 @@ The version `G3v2` brings the following major changes comparing to the previous 
 
 ### Version G3v7
 
-The version `G3v7` has brought an improved building pipeline.
+The version `G3v7` (Release `25.03`) has brought an improved building pipeline.
+
+Please check the project [CHANGELOG][project-changelog] for more information about the changes.
 
 The final images can be built significantly faster, because the temporary helper images are used as external caches.
 
 Check the page [How building works][this-wiki-how-building-works] for more information.
 
+### Version G3v8
+
+The version `G3v8` (Release `25.05`) has fixed the badge service problem and brought some improvements in the building pipeline and utilities.
+
+The unreachable **Badgen.net** service has been replaced by [Shields.io][service-shields-io].
+
+Please check the project [CHANGELOG][project-changelog] for more information about the changes.
+
 ***
 
 [this-wiki-how-building-works]: https://github.com/accetto/ubuntu-vnc-xfce-g3/wiki/How-building-works
+
+[project-changelog]: https://github.com/accetto/ubuntu-vnc-xfce-g3/blob/master/CHANGELOG.md
+
+[service-shields-io]: https://shields.io/

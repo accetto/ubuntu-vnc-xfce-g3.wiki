@@ -1,8 +1,8 @@
 # Build new image releases
 
-Version: G3v7
+Version: G3v8
 
-Updated: 2025-03-15
+Updated: 2025-04-27
 
 ***
 
@@ -10,6 +10,7 @@ Updated: 2025-03-15
   - [Introduction](#introduction)
   - [Quick and simple](#quick-and-simple)
   - [Current version-sticker labels](#current-version-sticker-labels)
+  - [How I refresh `accetto` images](#how-i-refresh-accetto-images)
 
 ## Introduction
 
@@ -47,34 +48,46 @@ We do not care about the value of the `version-sticker` label. We are also not i
 
 Building the image in this case is really simple. We don't need to do any additional configuration and we also don't need to execute the `pre_build` hook script first.
 
-We can execute the hook script `build` straight away. We will assume that the builder's cache has already been refreshed, so we will not use the additional argument `--no-cache`:
+We can execute the hook script `build` straight away. We will assume that the builder's cache has already been refreshed, so we will not use the additional argument `--no-cache`.
+
+However, there is one catch.
+
+Make sure that the temporary helper file `docker/scrap-demand-stop-building` doesn't exist. It could have been left by previous building attempts.
+
+The presence of the file has the meaning of `no build is needed` and it will cause the `build` hook script to exit without building any images.
+
+There will be the message `Demanding building stop` in the log in such case.
+
+The helper temporary files are all named like`scrap-*.tmp` and they are normally created by the hook script `pre_build`, which also cares about removing the old ones.
+That's why we have to remove them manually if we skip the `pre_build` hook script.
 
 ```shell
 ### PWD = project's root directory
 
-./docker/hooks/pre_build dev latest-firefox
-### or also
-./builder.sh latest-firefox pre_build
+./docker/hooks/build dev latest-firefox
+### or alternatively (with the 'scrap_builder.log')
+./builder.sh latest-firefox build
 ```
 
-That's all. We've got our new image `accetto/devops-headless-ubuntu-g3:latest-firefox`.
+That's all. We should get our new image `accetto/headless-ubuntu-g3:latest-firefox`. Assuming we've cared about the old temporary helper files, as described above.
 
-Why this name? It is explained on the page [Check if image refresh is needed][this-wiki-scenario-check-refresh-need].
+Why this name? The image name is defined by the environment variable `BUILDER_REPO` and the tag by the `blend` command line parameter.
+In this case the values were `BUILDER_REPO="headless-ubuntu-g3"`and `latest-firefox`.
 
 The building itself should be really quick and its console output is not so interesting. Maybe only the lines that show that the current `g3-cache` content has been used and nothing needed to be downloaded:
 
 ```log
-==> G3-CACHE hit file 'tigervnc-1.12.0.x86_64.tar.gz' in section 'tigervnc'
+==> G3-CACHE hit file 'tigervnc-1.13.1.x86_64.tar.gz' in section 'tigervnc'
 
-==> G3-CACHE hit file 'v1.3.0.tar.gz' in section 'novnc'
+==> G3-CACHE hit file 'v1.6.0.tar.gz' in section 'novnc'
 
-==> G3-CACHE hit file 'v0.10.0.tar.gz' in section 'websockify'
+==> G3-CACHE hit file 'v0.13.0.tar.gz' in section 'websockify'
 ```
 
 Or the line, which shows the actual building time:
 
 ```log
-Current timestamp: 2022-11-04T17:20:44Z
+Current timestamp: 2025-04-27T10:45:48Z
 ```
 
 Let's check, if this value is indeed stored in the label `created` of the new image:
@@ -89,10 +102,10 @@ Scroll down to the `Labels` part of the output:
 "Labels": {
     "any.accetto.built-by": "docker",
     "any.accetto.version-sticker": "null",
-    "org.label-schema.vcs-ref": "b7e1407",
+    "org.label-schema.vcs-ref": "4554d59",
     "org.label-schema.vcs-url": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.authors": "accetto",
-    "org.opencontainers.image.created": "2025-03-15T10:25:39Z",
+    "org.opencontainers.image.created": "2025-04-27T10:45:48Z",
     "org.opencontainers.image.description": "Headless Ubuntu/Xfce/VNC/noVNC containers with Internet browsers",
     "org.opencontainers.image.documentation": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.ref.name": "ubuntu",
@@ -112,20 +125,45 @@ On the other hand, the value of the `version-sticker` label is currently `null`.
 
 This scenario is almost identical to the previous one, with the difference that we want to persist the correct current `version-sticker` label value.
 
-We can get it by executing the hoot script `pre_build` first. It will generate the necessary helper files as it is described on the page [Check if image refresh is needed][this-wiki-scenario-check-refresh-need].
+We can get it by executing the hoot script `pre_build` first.
+It will care about the temporary helper files as it is described above or on the page [Check if image refresh is needed][this-wiki-scenario-check-refresh-need].
 
-Next we will execute the hook script `build` exactly as described above.
+However, if the `pre_build` will decide, that no build is needed, as it's explained on the page [Check if image refresh is needed][this-wiki-scenario-check-refresh-need], then it will create the build-stopper file `scrap-demand-stop-building`. We have to delete it before executing the `build` hook script.
 
-Let's skip the repetition and inspect the `Labels` of the new image:
+To ensure that the new image will be built in any case, we can set the environment variable `FORCE_BUILDING=1`. There will be the message `Building of new image has been forced.` in the log in the case when it would be normally skipped.
+
+This is the complete building example:
+
+```shell
+### PWD = project's root directory
+
+### building the helper image assuming FORCE_BUILDING=1
+./docker/hooks/pre_build dev latest-firefox
+### or also
+./builder.sh latest-firefox pre_build
+
+### building the final deployment image
+./docker/hooks/build dev latest-firefox
+### or also
+./builder.sh latest-firefox build
+```
+
+You can check, that the `pre_build` script has built the helper image `accetto/headless-ubuntu-g3_latest-firefox-helper:latest`.
+Since the pipeline version `G3v7` (Release `25.03`) this image is not automatically removed by the `pre_build` script because it will be used by the `build` script as an external cache.
+However, since the version `G3v8` (Release `25.05`) it's still removed if the `build` script would be skipped. It's when the file `scrap-demand-stop-building` is present.
+
+The helper image will be removed by the `build` script, which will use it as an external cache and therefore it will build the final deployment image `accetto/headless-ubuntu-g3:latest-firefox` really very fast.
+
+Let's inspect the `Labels` of the final deployment image:
 
 ```json
 "Labels": {
     "any.accetto.built-by": "docker",
-    "any.accetto.version-sticker": "ubuntu24.04.1-firefox136.0.1",
-    "org.label-schema.vcs-ref": "b7e1407",
+    "any.accetto.version-sticker": "ubuntu24.04.2-firefox136.0.4",
+    "org.label-schema.vcs-ref": "4554d59",
     "org.label-schema.vcs-url": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.authors": "accetto",
-    "org.opencontainers.image.created": "2025-03-15T10:25:39Z",
+    "org.opencontainers.image.created": "2025-04-27T10:56:14Z",
     "org.opencontainers.image.description": "Headless Ubuntu/Xfce/VNC/noVNC containers with Internet browsers",
     "org.opencontainers.image.documentation": "https://github.com/accetto/ubuntu-vnc-xfce-g3",
     "org.opencontainers.image.ref.name": "ubuntu",
@@ -137,7 +175,11 @@ Let's skip the repetition and inspect the `Labels` of the new image:
 }
 ```
 
-We can see, that the `version-sticker` label really contains the value `ubuntu20.04.5-firefox106.0.2`, which is the correct current value at the time of writing this text.
+We can see, that the `version-sticker` label really contains the value `ubuntu24.04.2-firefox136.0.4`, which is the correct current value at the time of building the image.
+
+## How I refresh `accetto` images
+
+On the page [Check if image refresh is needed][this-wiki-scenario-check-refresh-need] I've described how I approach the problem of keeping the images in `accetto` **DockerHub** repositories up to date.
 
 ***
 
